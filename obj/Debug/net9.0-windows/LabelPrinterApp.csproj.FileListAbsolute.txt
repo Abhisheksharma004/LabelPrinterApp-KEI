@@ -1,0 +1,608 @@
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+C:\Users\Viros Entrepreneurs\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.sourcelink.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+A:\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.sourcelink.json
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+A:\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.sourcelink.json
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+D:\software viros\LabelPrinterApp - Copy\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\EPPlus.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Json.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.Extensions.Primitives.dll
+D:\software viros\LabelPrinterApp - Copy\bin\Debug\net9.0-windows\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\EPPlus.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Json.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.sourcelink.json
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+C:\Users\Viros Entrepreneurs\Downloads\LabelPrinterApp (1)\LabelPrinterApp\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\EPPlus.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Json.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.sourcelink.json
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\Downloads\LabelPrinterApp\LabelPrinterApp\bin\Debug\net9.0-windows\Resources\viros_logo_main.jpg
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\Resources\viros_logo_main.jpg
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\EPPlus.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Json.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Primitives.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.IO.RecyclableMemoryStream.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\Resources\viros_logo_main.jpg
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\EPPlus.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Json.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\Microsoft.Extensions.Primitives.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\Microsoft.IO.RecyclableMemoryStream.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+D:\software viros\Company\Siddharth Grease & Lubes Private Limited\LabelPrinterApp1\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.dev.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\EPPlus.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Json.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\obj\Debug\net9.0-windows\LabelPrinterApp.sourcelink.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Resources\viros_logo_main.png
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp\bin\Debug\net9.0-windows\Resources\app.ico
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Resources\app.ico
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Resources\viros_logo_main.png
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\LabelPrinterApp.exe
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\LabelPrinterApp.deps.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\LabelPrinterApp.runtimeconfig.dev.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\EPPlus.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Microsoft.Data.Sqlite.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Microsoft.Extensions.Configuration.Json.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Microsoft.Extensions.Primitives.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\SQLitePCLRaw.core.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\win-arm\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\Debug\net9.0-windows\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.AssemblyReference.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\LabelPrinterApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfoInputs.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\LabelPrinterApp.AssemblyInfo.cs
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\LabelPrinterApp.csproj.CoreCompileInputs.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\LabelPrinterApp.sourcelink.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\LabelPri.1574BA6B.Up2Date
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\refint\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\LabelPrinterApp.pdb
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\LabelPrinterApp.genruntimeconfig.cache
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\obj\Debug\net9.0-windows\ref\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Resources\app.ico
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Resources\viros_logo_main.png
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\LabelPrinterApp.exe
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\LabelPrinterApp.deps.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\LabelPrinterApp.runtimeconfig.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\LabelPrinterApp.runtimeconfig.dev.json
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\LabelPrinterApp.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\LabelPrinterApp.pdb
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\EPPlus.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Microsoft.Data.Sqlite.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Microsoft.Extensions.Configuration.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Microsoft.Extensions.Configuration.FileExtensions.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Microsoft.Extensions.Configuration.Json.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Microsoft.Extensions.FileProviders.Physical.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Microsoft.Extensions.FileSystemGlobbing.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Microsoft.Extensions.Primitives.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\SQLitePCLRaw.core.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\browser-wasm\nativeassets\net8.0\e_sqlite3.a
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\win-arm\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Abhishek Sharma\OneDrive\Desktop\LabelPrinterApp-KEI\bin\VerifyBuild\runtimes\win-x86\native\e_sqlite3.dll

@@ -439,6 +439,7 @@ namespace LabelPrinterApp.Services
                     using var dropCmd = conn.CreateCommand();
                     dropCmd.CommandText = @"
                         DROP INDEX IF EXISTS idx_imported_serials_unique;
+                        DROP INDEX IF EXISTS idx_imported_serials_composite;
                         DROP TABLE IF EXISTS imported_serials;
                         CREATE TABLE imported_serials (
                             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -455,7 +456,7 @@ namespace LabelPrinterApp.Services
                             is_printed INTEGER DEFAULT 0,
                             created_at TEXT NOT NULL
                         );
-                        CREATE UNIQUE INDEX IF NOT EXISTS idx_imported_serials_composite ON imported_serials(serial_no, wo, drum, code);";
+                        CREATE UNIQUE INDEX IF NOT EXISTS idx_imported_serials_pending ON imported_serials(serial_no, wo, drum, code) WHERE is_printed = 0;";
                     dropCmd.ExecuteNonQuery();
                     return;
                 }
@@ -486,7 +487,8 @@ namespace LabelPrinterApp.Services
             using var idxCmd = conn.CreateCommand();
             idxCmd.CommandText = @"
                 DROP INDEX IF EXISTS idx_imported_serials_unique;
-                CREATE UNIQUE INDEX IF NOT EXISTS idx_imported_serials_composite ON imported_serials(serial_no, wo, drum, code);";
+                DROP INDEX IF EXISTS idx_imported_serials_composite;
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_imported_serials_pending ON imported_serials(serial_no, wo, drum, code) WHERE is_printed = 0;";
             idxCmd.ExecuteNonQuery();
         }
 
@@ -603,7 +605,7 @@ namespace LabelPrinterApp.Services
             {
                 using var delCmd = conn.CreateCommand();
                 delCmd.Transaction = tx;
-                delCmd.CommandText = "DELETE FROM imported_serials;";
+                delCmd.CommandText = "DELETE FROM imported_serials WHERE COALESCE(is_printed, 0) = 0;";
                 delCmd.ExecuteNonQuery();
             }
 

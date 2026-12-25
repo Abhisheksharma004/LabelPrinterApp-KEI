@@ -109,7 +109,7 @@ namespace LabelPrinterApp.UI
 
             chkReplaceExisting = new CheckBox
             {
-                Text = "Replace existing imported list",
+                Text = "Replace existing pending (unprinted) list",
                 AutoSize = true,
                 ForeColor = AppInfo.BrandColors.DarkText,
                 Margin = new Padding(2, 8, 2, 4)

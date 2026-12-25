@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using Microsoft.VisualBasic.FileIO;
@@ -10,15 +11,15 @@ namespace LabelPrinterApp.Services
 {
     public record ImportedExcelRow(
         string SerialNo,
-        string Wo,
-        string Type,
+        string WoNo,
         string Size,
+        string Code,
         string Voltage,
-        string Drum,
-        string Length,
-        string Yom,
-        string Remarks,
-        string Code);
+        string DrumNo,
+        string LengthM,
+        string Year,
+        string Remark,
+        string Barcode);
 
     public static class ImportService
     {
@@ -29,7 +30,7 @@ namespace LabelPrinterApp.Services
 
         private static readonly string[] TemplateHeaders =
         {
-            "S/N", "WO", "Type", "Size", "Voltage", "Drum", "Length", "Yom", "Remarks", "Code"
+            "S.NO", "WO NO", "SIZE", "CODE", "VOLTAGE", "DRUM NO", "LENGTH(M)", "YEAR", "REMARK", "BARCODE"
         };
 
         /// <summary>
@@ -64,7 +65,7 @@ namespace LabelPrinterApp.Services
                 cell.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
                 cell.Style.Border.Left.Style = ExcelBorderStyle.Thin;
                 cell.Style.Border.Right.Style = ExcelBorderStyle.Thin;
-                ws.Column(col + 1).Width = 15;
+                ws.Column(col + 1).Width = col == TemplateHeaders.Length - 1 ? 42 : 15;
             }
 
             ws.Row(1).Height = 24;
@@ -74,7 +75,7 @@ namespace LabelPrinterApp.Services
         }
 
         /// <summary>
-        /// Imports rows with S/N, WO, Type, Size, Voltage, Drum, Length, Yom, Remarks, Code from an Excel (.xlsx) or CSV (.csv) file.
+        /// Imports rows with S.NO, WO NO, SIZE, CODE, VOLTAGE, DRUM NO, LENGTH(M), YEAR, REMARK, BARCODE from an Excel (.xlsx) or CSV (.csv) file.
         /// </summary>
         public static List<ImportedExcelRow> ImportFromFile(string filePath)
         {
@@ -106,15 +107,48 @@ namespace LabelPrinterApp.Services
             if (worksheet.Dimension == null)
                 return rows;
 
+            int startRow = worksheet.Dimension.Start.Row;
+            int startCol = worksheet.Dimension.Start.Column;
             int rowCount = worksheet.Dimension.End.Row;
-            int colCount = worksheet.Dimension.End.Column;
+            int colCount = worksheet.Dimension.End.Column - startCol + 1;
+            bool calculated = false;
 
-            for (int r = worksheet.Dimension.Start.Row; r <= rowCount; r++)
+            rows.Capacity = Math.Max(0, rowCount - startRow + 1);
+
+            for (int r = startRow; r <= rowCount; r++)
             {
                 var row = new string[colCount];
-                for (int c = 1; c <= colCount; c++)
+                for (int offset = 0; offset < colCount; offset++)
                 {
-                    row[c - 1] = worksheet.Cells[r, c].Text?.Trim() ?? string.Empty;
+                    int c = startCol + offset;
+                    object? val = worksheet.GetValue(r, c);
+
+                    if (val == null && !calculated)
+                    {
+                        var cell = worksheet.Cells[r, c];
+                        if (!string.IsNullOrEmpty(cell.Formula))
+                        {
+                            try
+                            {
+                                worksheet.Calculate();
+                                val = worksheet.GetValue(r, c);
+                            }
+                            catch
+                            {
+                                // Ignore formula calculation failures
+                            }
+                            calculated = true;
+                        }
+                    }
+
+                    row[offset] = val switch
+                    {
+                        null => string.Empty,
+                        string s => s.Trim(),
+                        DateTime dt => dt.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture),
+                        IFormattable fmt => fmt.ToString(null, CultureInfo.InvariantCulture).Trim(),
+                        _ => val.ToString()?.Trim() ?? string.Empty
+                    };
                 }
                 rows.Add(row);
             }
@@ -157,14 +191,14 @@ namespace LabelPrinterApp.Services
 
             int snCol = -1;
             int woCol = -1;
-            int typeCol = -1;
             int sizeCol = -1;
+            int codeCol = -1;
             int voltageCol = -1;
             int drumCol = -1;
             int lengthCol = -1;
-            int yomCol = -1;
-            int remarksCol = -1;
-            int codeCol = -1;
+            int yearCol = -1;
+            int remarkCol = -1;
+            int barcodeCol = -1;
 
             int headerRowIndex = -1;
             int maxHeaderScan = Math.Min(5, nonEmptyRows.Count);
@@ -172,33 +206,33 @@ namespace LabelPrinterApp.Services
             {
                 var candidate = nonEmptyRows[r];
                 int matched = 0;
-                int cSn = -1, cWo = -1, cType = -1, cSize = -1, cVolt = -1, cDrum = -1, cLen = -1, cYom = -1, cRem = -1, cCode = -1;
+                int cSn = -1, cWo = -1, cSize = -1, cCode = -1, cVolt = -1, cDrum = -1, cLen = -1, cYear = -1, cRem = -1, cBar = -1;
 
                 for (int i = 0; i < candidate.Length; i++)
                 {
                     var h = NormalizeHeader(candidate[i]);
                     if (string.IsNullOrEmpty(h)) continue;
 
-                    if (cSn < 0 && (h == "sn" || h == "srno" || h == "slno" || h == "sno" || h == "serialno" || h == "serialnumber" || h == "serial"))
+                    if (cSn < 0 && (h == "sno" || h == "sn" || h == "srno" || h == "slno" || h == "serialno" || h == "serialnumber" || h == "serial"))
                     { cSn = i; matched++; }
-                    else if (cWo < 0 && (h == "wo" || h == "wono" || h == "workorder" || h == "workorderno"))
+                    else if (cWo < 0 && (h == "wono" || h == "wo" || h == "workorder" || h == "workorderno"))
                     { cWo = i; matched++; }
-                    else if (cType < 0 && (h == "type" || h == "cabletype"))
-                    { cType = i; matched++; }
                     else if (cSize < 0 && (h == "size" || h == "cablesize"))
                     { cSize = i; matched++; }
+                    else if (cCode < 0 && (h == "code" || h == "itemcode" || h == "materialcode" || h == "type"))
+                    { cCode = i; matched++; }
                     else if (cVolt < 0 && (h == "voltage" || h == "volt" || h == "voltagegrade"))
                     { cVolt = i; matched++; }
-                    else if (cDrum < 0 && (h == "drum" || h == "drumno" || h == "drumnumber"))
+                    else if (cDrum < 0 && (h == "drumno" || h == "drum" || h == "drumnumber"))
                     { cDrum = i; matched++; }
-                    else if (cLen < 0 && (h == "length" || h == "len" || h == "qty" || h == "lengthm"))
+                    else if (cLen < 0 && (h == "lengthm" || h == "length" || h == "len" || h == "qty"))
                     { cLen = i; matched++; }
-                    else if (cYom < 0 && (h == "yom" || h == "year" || h == "yearofmfg" || h == "mfg"))
-                    { cYom = i; matched++; }
-                    else if (cRem < 0 && (h == "remarks" || h == "remark"))
+                    else if (cYear < 0 && (h == "year" || h == "yom" || h == "yearofmfg" || h == "mfg"))
+                    { cYear = i; matched++; }
+                    else if (cRem < 0 && (h == "remark" || h == "remarks"))
                     { cRem = i; matched++; }
-                    else if (cCode < 0 && (h == "code" || h == "itemcode" || h == "materialcode"))
-                    { cCode = i; matched++; }
+                    else if (cBar < 0 && (h == "barcode" || h == "barcodeno" || h == "qr" || h == "qrcode"))
+                    { cBar = i; matched++; }
                 }
 
                 if (matched >= 3)
@@ -206,14 +240,14 @@ namespace LabelPrinterApp.Services
                     headerRowIndex = r;
                     snCol = cSn;
                     woCol = cWo;
-                    typeCol = cType;
                     sizeCol = cSize;
+                    codeCol = cCode;
                     voltageCol = cVolt;
                     drumCol = cDrum;
                     lengthCol = cLen;
-                    yomCol = cYom;
-                    remarksCol = cRem;
-                    codeCol = cCode;
+                    yearCol = cYear;
+                    remarkCol = cRem;
+                    barcodeCol = cBar;
                     break;
                 }
             }
@@ -225,18 +259,18 @@ namespace LabelPrinterApp.Services
             }
             else
             {
-                // Positional fallback: S/N, WO, Type, Size, Voltage, Drum, Length, Yom, Remarks, Code
+                // Positional fallback: S.NO, WO NO, SIZE, CODE, VOLTAGE, DRUM NO, LENGTH(M), YEAR, REMARK, BARCODE
                 startIndex = 0;
                 snCol = 0;
                 woCol = 1;
-                typeCol = 2;
-                sizeCol = 3;
+                sizeCol = 2;
+                codeCol = 3;
                 voltageCol = 4;
                 drumCol = 5;
                 lengthCol = 6;
-                yomCol = 7;
-                remarksCol = 8;
-                codeCol = 9;
+                yearCol = 7;
+                remarkCol = 8;
+                barcodeCol = 9;
             }
 
             static string CellAt(string[] row, int col) =>
@@ -247,26 +281,26 @@ namespace LabelPrinterApp.Services
             {
                 var row = nonEmptyRows[i];
                 string serialNo = CellAt(row, snCol);
-                string wo = CellAt(row, woCol);
-                string type = CellAt(row, typeCol);
+                string woNo = CellAt(row, woCol);
                 string size = CellAt(row, sizeCol);
-                string voltage = CellAt(row, voltageCol);
-                string drum = CellAt(row, drumCol);
-                string length = CellAt(row, lengthCol);
-                string yom = CellAt(row, yomCol);
-                string remarks = CellAt(row, remarksCol);
                 string code = CellAt(row, codeCol);
+                string voltage = CellAt(row, voltageCol);
+                string drumNo = CellAt(row, drumCol);
+                string lengthM = CellAt(row, lengthCol);
+                string year = CellAt(row, yearCol);
+                string remark = CellAt(row, remarkCol);
+                string barcode = CellAt(row, barcodeCol);
 
                 if (string.IsNullOrWhiteSpace(serialNo) &&
-                    string.IsNullOrWhiteSpace(wo) &&
-                    string.IsNullOrWhiteSpace(type) &&
+                    string.IsNullOrWhiteSpace(woNo) &&
                     string.IsNullOrWhiteSpace(size) &&
+                    string.IsNullOrWhiteSpace(code) &&
                     string.IsNullOrWhiteSpace(voltage) &&
-                    string.IsNullOrWhiteSpace(drum) &&
-                    string.IsNullOrWhiteSpace(length) &&
-                    string.IsNullOrWhiteSpace(yom) &&
-                    string.IsNullOrWhiteSpace(remarks) &&
-                    string.IsNullOrWhiteSpace(code))
+                    string.IsNullOrWhiteSpace(drumNo) &&
+                    string.IsNullOrWhiteSpace(lengthM) &&
+                    string.IsNullOrWhiteSpace(year) &&
+                    string.IsNullOrWhiteSpace(remark) &&
+                    string.IsNullOrWhiteSpace(barcode))
                 {
                     continue;
                 }
@@ -276,15 +310,15 @@ namespace LabelPrinterApp.Services
 
                 items.Add(new ImportedExcelRow(
                     serialNo,
-                    wo,
-                    type,
+                    woNo,
                     size,
+                    code,
                     voltage,
-                    drum,
-                    length,
-                    yom,
-                    remarks,
-                    code));
+                    drumNo,
+                    lengthM,
+                    year,
+                    remark,
+                    barcode));
             }
 
             return items;

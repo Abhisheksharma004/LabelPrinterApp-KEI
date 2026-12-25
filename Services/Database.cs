@@ -51,15 +51,15 @@ namespace LabelPrinterApp.Services
                 CREATE TABLE IF NOT EXISTS imported_serials (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     serial_no TEXT NOT NULL,
-                    wo TEXT NOT NULL DEFAULT '',
-                    type TEXT NOT NULL DEFAULT '',
+                    wo_no TEXT NOT NULL DEFAULT '',
                     size TEXT NOT NULL DEFAULT '',
-                    voltage TEXT NOT NULL DEFAULT '',
-                    drum TEXT NOT NULL DEFAULT '',
-                    length TEXT NOT NULL DEFAULT '',
-                    yom TEXT NOT NULL DEFAULT '',
-                    remarks TEXT NOT NULL DEFAULT '',
                     code TEXT NOT NULL DEFAULT '',
+                    voltage TEXT NOT NULL DEFAULT '',
+                    drum_no TEXT NOT NULL DEFAULT '',
+                    length_m TEXT NOT NULL DEFAULT '',
+                    year TEXT NOT NULL DEFAULT '',
+                    remark TEXT NOT NULL DEFAULT '',
+                    barcode TEXT NOT NULL DEFAULT '',
                     is_printed INTEGER DEFAULT 0,
                     created_at TEXT NOT NULL
                 );
@@ -429,7 +429,7 @@ namespace LabelPrinterApp.Services
                 }
             }
 
-            if (!existingCols.Contains("wo"))
+            if (!existingCols.Contains("barcode") || !existingCols.Contains("wo_no"))
             {
                 using var countCmd = conn.CreateCommand();
                 countCmd.CommandText = "SELECT COUNT(1) FROM imported_serials;";
@@ -440,23 +440,24 @@ namespace LabelPrinterApp.Services
                     dropCmd.CommandText = @"
                         DROP INDEX IF EXISTS idx_imported_serials_unique;
                         DROP INDEX IF EXISTS idx_imported_serials_composite;
+                        DROP INDEX IF EXISTS idx_imported_serials_pending;
                         DROP TABLE IF EXISTS imported_serials;
                         CREATE TABLE imported_serials (
                             id INTEGER PRIMARY KEY AUTOINCREMENT,
                             serial_no TEXT NOT NULL,
-                            wo TEXT NOT NULL DEFAULT '',
-                            type TEXT NOT NULL DEFAULT '',
+                            wo_no TEXT NOT NULL DEFAULT '',
                             size TEXT NOT NULL DEFAULT '',
-                            voltage TEXT NOT NULL DEFAULT '',
-                            drum TEXT NOT NULL DEFAULT '',
-                            length TEXT NOT NULL DEFAULT '',
-                            yom TEXT NOT NULL DEFAULT '',
-                            remarks TEXT NOT NULL DEFAULT '',
                             code TEXT NOT NULL DEFAULT '',
+                            voltage TEXT NOT NULL DEFAULT '',
+                            drum_no TEXT NOT NULL DEFAULT '',
+                            length_m TEXT NOT NULL DEFAULT '',
+                            year TEXT NOT NULL DEFAULT '',
+                            remark TEXT NOT NULL DEFAULT '',
+                            barcode TEXT NOT NULL DEFAULT '',
                             is_printed INTEGER DEFAULT 0,
                             created_at TEXT NOT NULL
                         );
-                        CREATE UNIQUE INDEX IF NOT EXISTS idx_imported_serials_pending ON imported_serials(serial_no, wo, drum, code) WHERE is_printed = 0;";
+                        CREATE UNIQUE INDEX IF NOT EXISTS idx_imported_serials_pending ON imported_serials(serial_no, wo_no, drum_no, barcode) WHERE is_printed = 0;";
                     dropCmd.ExecuteNonQuery();
                     return;
                 }
@@ -464,15 +465,15 @@ namespace LabelPrinterApp.Services
 
             var columnsToAdd = new[]
             {
-                ("wo", "TEXT NOT NULL DEFAULT ''"),
-                ("type", "TEXT NOT NULL DEFAULT ''"),
+                ("wo_no", "TEXT NOT NULL DEFAULT ''"),
                 ("size", "TEXT NOT NULL DEFAULT ''"),
+                ("code", "TEXT NOT NULL DEFAULT ''"),
                 ("voltage", "TEXT NOT NULL DEFAULT ''"),
-                ("drum", "TEXT NOT NULL DEFAULT ''"),
-                ("length", "TEXT NOT NULL DEFAULT ''"),
-                ("yom", "TEXT NOT NULL DEFAULT ''"),
-                ("remarks", "TEXT NOT NULL DEFAULT ''"),
-                ("code", "TEXT NOT NULL DEFAULT ''")
+                ("drum_no", "TEXT NOT NULL DEFAULT ''"),
+                ("length_m", "TEXT NOT NULL DEFAULT ''"),
+                ("year", "TEXT NOT NULL DEFAULT ''"),
+                ("remark", "TEXT NOT NULL DEFAULT ''"),
+                ("barcode", "TEXT NOT NULL DEFAULT ''")
             };
             foreach (var (colName, colDef) in columnsToAdd)
             {
@@ -484,11 +485,31 @@ namespace LabelPrinterApp.Services
                 }
             }
 
+            // Migrate legacy column values if present
+            var legacyCopies = new[]
+            {
+                ("wo", "wo_no"),
+                ("drum", "drum_no"),
+                ("length", "length_m"),
+                ("yom", "year"),
+                ("remarks", "remark")
+            };
+            foreach (var (oldCol, newCol) in legacyCopies)
+            {
+                if (existingCols.Contains(oldCol))
+                {
+                    using var copyCmd = conn.CreateCommand();
+                    copyCmd.CommandText = $"UPDATE imported_serials SET {newCol} = COALESCE({oldCol}, '') WHERE COALESCE({newCol}, '') = '';";
+                    copyCmd.ExecuteNonQuery();
+                }
+            }
+
             using var idxCmd = conn.CreateCommand();
             idxCmd.CommandText = @"
                 DROP INDEX IF EXISTS idx_imported_serials_unique;
                 DROP INDEX IF EXISTS idx_imported_serials_composite;
-                CREATE UNIQUE INDEX IF NOT EXISTS idx_imported_serials_pending ON imported_serials(serial_no, wo, drum, code) WHERE is_printed = 0;";
+                DROP INDEX IF EXISTS idx_imported_serials_pending;
+                CREATE UNIQUE INDEX IF NOT EXISTS idx_imported_serials_pending ON imported_serials(serial_no, wo_no, drum_no, barcode) WHERE is_printed = 0;";
             idxCmd.ExecuteNonQuery();
         }
 
@@ -500,15 +521,15 @@ namespace LabelPrinterApp.Services
             using var cmd = conn.CreateCommand();
             var sql = @"SELECT id,
                                COALESCE(serial_no, ''),
-                               COALESCE(wo, ''),
-                               COALESCE(type, ''),
+                               COALESCE(wo_no, ''),
                                COALESCE(size, ''),
-                               COALESCE(voltage, ''),
-                               COALESCE(drum, ''),
-                               COALESCE(length, ''),
-                               COALESCE(yom, ''),
-                               COALESCE(remarks, ''),
                                COALESCE(code, ''),
+                               COALESCE(voltage, ''),
+                               COALESCE(drum_no, ''),
+                               COALESCE(length_m, ''),
+                               COALESCE(year, ''),
+                               COALESCE(remark, ''),
+                               COALESCE(barcode, ''),
                                COALESCE(is_printed, 0),
                                created_at
                         FROM imported_serials
@@ -535,15 +556,15 @@ namespace LabelPrinterApp.Services
             using var cmd = conn.CreateCommand();
             cmd.CommandText = @"SELECT id,
                                        COALESCE(serial_no, ''),
-                                       COALESCE(wo, ''),
-                                       COALESCE(type, ''),
+                                       COALESCE(wo_no, ''),
                                        COALESCE(size, ''),
-                                       COALESCE(voltage, ''),
-                                       COALESCE(drum, ''),
-                                       COALESCE(length, ''),
-                                       COALESCE(yom, ''),
-                                       COALESCE(remarks, ''),
                                        COALESCE(code, ''),
+                                       COALESCE(voltage, ''),
+                                       COALESCE(drum_no, ''),
+                                       COALESCE(length_m, ''),
+                                       COALESCE(year, ''),
+                                       COALESCE(remark, ''),
+                                       COALESCE(barcode, ''),
                                        COALESCE(is_printed, 0),
                                        created_at
                                 FROM imported_serials
@@ -561,15 +582,15 @@ namespace LabelPrinterApp.Services
             {
                 Id = r.GetInt32(0),
                 SerialNo = r.GetString(1),
-                Wo = r.GetString(2),
-                Type = r.GetString(3),
-                Size = r.GetString(4),
+                WoNo = r.GetString(2),
+                Size = r.GetString(3),
+                Code = r.GetString(4),
                 Voltage = r.GetString(5),
-                Drum = r.GetString(6),
-                Length = r.GetString(7),
-                Yom = r.GetString(8),
-                Remarks = r.GetString(9),
-                Code = r.GetString(10),
+                DrumNo = r.GetString(6),
+                LengthM = r.GetString(7),
+                Year = r.GetString(8),
+                Remark = r.GetString(9),
+                Barcode = r.GetString(10),
                 IsPrinted = r.GetInt32(11) == 1,
                 CreatedAt = DateTime.Parse(r.GetString(12))
             };
@@ -616,32 +637,33 @@ namespace LabelPrinterApp.Services
             using var insertCmd = conn.CreateCommand();
             insertCmd.Transaction = tx;
             insertCmd.CommandText = @"INSERT OR IGNORE INTO imported_serials
-                (serial_no, wo, type, size, voltage, drum, length, yom, remarks, code, is_printed, created_at)
-                VALUES (@sn, @wo, @tp, @sz, @vt, @dr, @ln, @ym, @rm, @cd, 0, @c);";
+                (serial_no, wo_no, size, code, voltage, drum_no, length_m, year, remark, barcode, is_printed, created_at)
+                VALUES (@sn, @wo, @sz, @cd, @vt, @dr, @ln, @yr, @rm, @bc, 0, @c);";
             var pSn = insertCmd.Parameters.Add("@sn", SqliteType.Text);
             var pWo = insertCmd.Parameters.Add("@wo", SqliteType.Text);
-            var pTp = insertCmd.Parameters.Add("@tp", SqliteType.Text);
             var pSz = insertCmd.Parameters.Add("@sz", SqliteType.Text);
+            var pCd = insertCmd.Parameters.Add("@cd", SqliteType.Text);
             var pVt = insertCmd.Parameters.Add("@vt", SqliteType.Text);
             var pDr = insertCmd.Parameters.Add("@dr", SqliteType.Text);
             var pLn = insertCmd.Parameters.Add("@ln", SqliteType.Text);
-            var pYm = insertCmd.Parameters.Add("@ym", SqliteType.Text);
+            var pYr = insertCmd.Parameters.Add("@yr", SqliteType.Text);
             var pRm = insertCmd.Parameters.Add("@rm", SqliteType.Text);
-            var pCd = insertCmd.Parameters.Add("@cd", SqliteType.Text);
+            var pBc = insertCmd.Parameters.Add("@bc", SqliteType.Text);
             var pCreated = insertCmd.Parameters.Add("@c", SqliteType.Text);
+            insertCmd.Prepare();
 
             foreach (var item in items)
             {
                 pSn.Value = (item.SerialNo ?? string.Empty).Trim();
-                pWo.Value = (item.Wo ?? string.Empty).Trim();
-                pTp.Value = (item.Type ?? string.Empty).Trim();
+                pWo.Value = (item.WoNo ?? string.Empty).Trim();
                 pSz.Value = (item.Size ?? string.Empty).Trim();
-                pVt.Value = (item.Voltage ?? string.Empty).Trim();
-                pDr.Value = (item.Drum ?? string.Empty).Trim();
-                pLn.Value = (item.Length ?? string.Empty).Trim();
-                pYm.Value = (item.Yom ?? string.Empty).Trim();
-                pRm.Value = (item.Remarks ?? string.Empty).Trim();
                 pCd.Value = (item.Code ?? string.Empty).Trim();
+                pVt.Value = (item.Voltage ?? string.Empty).Trim();
+                pDr.Value = (item.DrumNo ?? string.Empty).Trim();
+                pLn.Value = (item.LengthM ?? string.Empty).Trim();
+                pYr.Value = (item.Year ?? string.Empty).Trim();
+                pRm.Value = (item.Remark ?? string.Empty).Trim();
+                pBc.Value = (item.Barcode ?? string.Empty).Trim();
                 pCreated.Value = now;
 
                 int affected = insertCmd.ExecuteNonQuery();
@@ -678,15 +700,15 @@ namespace LabelPrinterApp.Services
             conn.Open();
             var sql = @"SELECT id as Id,
                                COALESCE(serial_no, '') as SerialNo,
-                               COALESCE(wo, '') as WO,
-                               COALESCE(type, '') as Type,
+                               COALESCE(wo_no, '') as WoNo,
                                COALESCE(size, '') as Size,
-                               COALESCE(voltage, '') as Voltage,
-                               COALESCE(drum, '') as Drum,
-                               COALESCE(length, '') as Length,
-                               COALESCE(yom, '') as Yom,
-                               COALESCE(remarks, '') as Remarks,
                                COALESCE(code, '') as Code,
+                               COALESCE(voltage, '') as Voltage,
+                               COALESCE(drum_no, '') as DrumNo,
+                               COALESCE(length_m, '') as LengthM,
+                               COALESCE(year, '') as Year,
+                               COALESCE(remark, '') as Remark,
+                               COALESCE(barcode, '') as Barcode,
                                CASE WHEN is_printed = 1 THEN 'Printed' ELSE 'Pending' END as Status,
                                created_at as ImportedAt
                         FROM imported_serials
@@ -695,15 +717,15 @@ namespace LabelPrinterApp.Services
             if (!string.IsNullOrWhiteSpace(searchText))
             {
                 sql += @" AND (COALESCE(serial_no, '') LIKE @q
-                            OR COALESCE(wo, '') LIKE @q
-                            OR COALESCE(type, '') LIKE @q
+                            OR COALESCE(wo_no, '') LIKE @q
                             OR COALESCE(size, '') LIKE @q
+                            OR COALESCE(code, '') LIKE @q
                             OR COALESCE(voltage, '') LIKE @q
-                            OR COALESCE(drum, '') LIKE @q
-                            OR COALESCE(length, '') LIKE @q
-                            OR COALESCE(yom, '') LIKE @q
-                            OR COALESCE(remarks, '') LIKE @q
-                            OR COALESCE(code, '') LIKE @q) ";
+                            OR COALESCE(drum_no, '') LIKE @q
+                            OR COALESCE(length_m, '') LIKE @q
+                            OR COALESCE(year, '') LIKE @q
+                            OR COALESCE(remark, '') LIKE @q
+                            OR COALESCE(barcode, '') LIKE @q) ";
                 cmd.Parameters.AddWithValue("@q", $"%{searchText.Trim()}%");
             }
             if (string.Equals(statusFilter, "Printed", StringComparison.OrdinalIgnoreCase))
@@ -720,15 +742,15 @@ namespace LabelPrinterApp.Services
             var dt = new DataTable();
             dt.Columns.Add("Id", typeof(long));
             dt.Columns.Add("SerialNo", typeof(string));
-            dt.Columns.Add("WO", typeof(string));
-            dt.Columns.Add("Type", typeof(string));
+            dt.Columns.Add("WoNo", typeof(string));
             dt.Columns.Add("Size", typeof(string));
-            dt.Columns.Add("Voltage", typeof(string));
-            dt.Columns.Add("Drum", typeof(string));
-            dt.Columns.Add("Length", typeof(string));
-            dt.Columns.Add("Yom", typeof(string));
-            dt.Columns.Add("Remarks", typeof(string));
             dt.Columns.Add("Code", typeof(string));
+            dt.Columns.Add("Voltage", typeof(string));
+            dt.Columns.Add("DrumNo", typeof(string));
+            dt.Columns.Add("LengthM", typeof(string));
+            dt.Columns.Add("Year", typeof(string));
+            dt.Columns.Add("Remark", typeof(string));
+            dt.Columns.Add("Barcode", typeof(string));
             dt.Columns.Add("Status", typeof(string));
             dt.Columns.Add("ImportedAt", typeof(string));
 

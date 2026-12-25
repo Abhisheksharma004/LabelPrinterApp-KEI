@@ -437,6 +437,7 @@ namespace LabelPrinterApp.UI
                 Padding = new Padding(8)
             };
             dgvLabelTable = CreateImportedDataTable();
+            dgvLabelTable.CellValueNeeded += DgvLabelTable_CellValueNeeded;
             dgvLabelTable.SelectionChanged += async (s, e) => {
                 if (!_suppressSelectionPreview && _hasImportedSerials && dgvLabelTable.SelectedRows.Count > 0)
                 {
@@ -577,32 +578,19 @@ namespace LabelPrinterApp.UI
             _importedSerials.Clear();
 
             _suppressSelectionPreview = true;
-            dgvLabelTable.Rows.Clear();
+            dgvLabelTable.RowCount = 0;
 
             var rows = Database.GetImportedSerials(onlyPending: true);
             _importedSerials.AddRange(rows);
-            for (int i = 0; i < _importedSerials.Count; i++)
-            {
-                var item = _importedSerials[i];
-                dgvLabelTable.Rows.Add(
-                    item.SerialNo,
-                    item.Wo,
-                    item.Type,
-                    item.Size,
-                    item.Voltage,
-                    item.Drum,
-                    item.Length,
-                    item.Yom,
-                    item.Remarks,
-                    item.Code);
-            }
+            dgvLabelTable.RowCount = _importedSerials.Count;
+            dgvLabelTable.Invalidate();
 
             if (_importedSerials.Count > 0)
             {
                 dgvLabelTable.ClearSelection();
                 if (dgvLabelTable.CurrentCell != null)
                     dgvLabelTable.CurrentCell = null;
-                lblTableStatus.Text = $"{_importedSerials.Count} pending rows";
+                lblTableStatus.Text = $"{_importedSerials.Count:N0} pending rows";
                 lblTableStatus.ForeColor = AppInfo.BrandColors.PrimaryTeal;
             }
             else if (Database.HasAnyImportedSerials())
@@ -621,6 +609,28 @@ namespace LabelPrinterApp.UI
             {
                 BeginInvoke(new Action(ClearTableSelection));
             }
+        }
+
+        private void DgvLabelTable_CellValueNeeded(object? sender, DataGridViewCellValueEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= _importedSerials.Count)
+                return;
+
+            var item = _importedSerials[e.RowIndex];
+            e.Value = e.ColumnIndex switch
+            {
+                0 => item.SerialNo,
+                1 => item.WoNo,
+                2 => item.Size,
+                3 => item.Code,
+                4 => item.Voltage,
+                5 => item.DrumNo,
+                6 => item.LengthM,
+                7 => item.Year,
+                8 => item.Remark,
+                9 => item.Barcode,
+                _ => string.Empty
+            };
         }
 
         private void ClearTableSelection()
@@ -663,8 +673,8 @@ namespace LabelPrinterApp.UI
                     prnTemplate,
                     rowSerial,
                     customDate,
-                    activeRow.Wo,
-                    activeRow.Code,
+                    activeRow.WoNo,
+                    activeRow.Barcode,
                     activeRow.SerialNo,
                     rowIndex.ToString(),
                     activeRow);
@@ -939,7 +949,7 @@ namespace LabelPrinterApp.UI
                         if (Database.IsImportedSerialPrinted(row.Id))
                         {
                             MessageBox.Show(
-                                $"Duplicate Print Blocked!\n\nRow S/N '{row.SerialNo}' (WO: {row.Wo}, Drum: {row.Drum}) has already been printed.",
+                                $"Duplicate Print Blocked!\n\nRow S.NO '{row.SerialNo}' (WO NO: {row.WoNo}, DRUM NO: {row.DrumNo}) has already been printed.",
                                 "Duplicate Row Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             break;
                         }
@@ -951,8 +961,8 @@ namespace LabelPrinterApp.UI
                             prnTemplate,
                             serial,
                             customDate,
-                            row.Wo,
-                            row.Code,
+                            row.WoNo,
+                            row.Barcode,
                             row.SerialNo,
                             slNo,
                             row);
@@ -960,12 +970,12 @@ namespace LabelPrinterApp.UI
                         var ok = PrintingService.PrintRaw(selectedPrinter, prn);
                         if (!ok)
                         {
-                            MessageBox.Show($"Failed to print S/N '{row.SerialNo}'. Printed {printedCount} of {rowsToPrint.Count} label(s). Stopping print job.");
+                            MessageBox.Show($"Failed to print S.NO '{row.SerialNo}'. Printed {printedCount} of {rowsToPrint.Count} label(s). Stopping print job.");
                             break;
                         }
 
                         Database.MarkImportedSerialPrinted(row.Id);
-                        Database.LogPrintedSerial(SelectedDesignId, serial, false, row.Wo, row.Code, row.Id);
+                        Database.LogPrintedSerial(SelectedDesignId, serial, false, row.WoNo, row.Barcode, row.Id);
                         lastPrintedPrn = prn;
                         printedCount++;
                     }
@@ -1398,6 +1408,7 @@ namespace LabelPrinterApp.UI
                 CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal,
                 ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None,
                 GridColor = Color.FromArgb(230, 235, 240),
+                VirtualMode = true,
                 AllowUserToAddRows = false,
                 AllowUserToDeleteRows = false,
                 AllowUserToResizeRows = false,
@@ -1405,12 +1416,16 @@ namespace LabelPrinterApp.UI
                 RowHeadersVisible = false,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect,
                 MultiSelect = false,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells,
-                AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None,
+                AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None,
                 ScrollBars = ScrollBars.Both,
                 EnableHeadersVisualStyles = false,
                 Font = new Font("Segoe UI", 8.5f, FontStyle.Regular)
             };
+
+            typeof(DataGridView)
+                .GetProperty("DoubleBuffered", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                ?.SetValue(grid, true);
 
             grid.ColumnHeadersDefaultCellStyle.BackColor = AppInfo.BrandColors.PrimaryTeal;
             grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
@@ -1425,17 +1440,19 @@ namespace LabelPrinterApp.UI
             grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(224, 242, 241);
             grid.DefaultCellStyle.SelectionForeColor = AppInfo.BrandColors.DarkText;
             grid.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
-            grid.DefaultCellStyle.Padding = new Padding(4, 5, 4, 5);
+            grid.DefaultCellStyle.Padding = new Padding(4, 3, 4, 3);
+            grid.RowTemplate.Height = 28;
             grid.RowTemplate.MinimumHeight = 28;
             grid.AlternatingRowsDefaultCellStyle.BackColor = AppInfo.BrandColors.BackgroundLight;
 
-            DataGridViewTextBoxColumn MakeCol(string name, string header, int minWidth, DataGridViewContentAlignment align = DataGridViewContentAlignment.MiddleLeft)
+            DataGridViewTextBoxColumn MakeCol(string name, string header, int width, DataGridViewContentAlignment align = DataGridViewContentAlignment.MiddleLeft)
             {
                 var col = new DataGridViewTextBoxColumn
                 {
                     Name = name,
                     HeaderText = header,
-                    MinimumWidth = minWidth,
+                    Width = width,
+                    MinimumWidth = Math.Min(width, 48),
                     SortMode = DataGridViewColumnSortMode.NotSortable
                 };
                 col.DefaultCellStyle.Alignment = align;
@@ -1444,16 +1461,16 @@ namespace LabelPrinterApp.UI
 
             grid.Columns.AddRange(new DataGridViewColumn[]
             {
-                MakeCol("SerialNo", "S/N", 52, DataGridViewContentAlignment.MiddleCenter),
-                MakeCol("WO", "WO", 90),
-                MakeCol("Type", "Type", 85),
-                MakeCol("Size", "Size", 75),
-                MakeCol("Voltage", "Voltage", 75),
-                MakeCol("Drum", "Drum", 75),
-                MakeCol("Length", "Length", 70, DataGridViewContentAlignment.MiddleRight),
-                MakeCol("Yom", "Yom", 60, DataGridViewContentAlignment.MiddleCenter),
-                MakeCol("Remarks", "Remarks", 110),
-                MakeCol("Code", "Code", 90)
+                MakeCol("SerialNo", "S.NO", 58, DataGridViewContentAlignment.MiddleCenter),
+                MakeCol("WoNo", "WO NO", 80),
+                MakeCol("Size", "SIZE", 95),
+                MakeCol("Code", "CODE", 78),
+                MakeCol("Voltage", "VOLTAGE", 78),
+                MakeCol("DrumNo", "DRUM NO", 108),
+                MakeCol("LengthM", "LENGTH(M)", 84, DataGridViewContentAlignment.MiddleRight),
+                MakeCol("Year", "YEAR", 64, DataGridViewContentAlignment.MiddleCenter),
+                MakeCol("Remark", "REMARK", 150),
+                MakeCol("Barcode", "BARCODE", 340)
             });
 
             return grid;

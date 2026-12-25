@@ -28,17 +28,16 @@ namespace LabelPrinterApp.Services
                 { "{TIME}", "Current Time (e.g., 11:01:25)" },
                 { "{CUSTOM_TEXT}", "Custom text entered in Print Form" },
                 { "{CUSTOM_TEXT2}", "Second custom text entered in Print Form" },
-                { "{S/N}", "Imported Excel S/N value" },
-                { "{SN}", "Imported Excel S/N value" },
-                { "{WO}", "Imported Excel WO value" },
-                { "{TYPE}", "Imported Excel Type value" },
-                { "{SIZE}", "Imported Excel Size value" },
-                { "{VOLTAGE}", "Imported Excel Voltage value" },
-                { "{DRUM}", "Imported Excel Drum value" },
-                { "{LENGTH}", "Imported Excel Length value" },
-                { "{YOM}", "Imported Excel Yom value" },
-                { "{REMARKS}", "Imported Excel Remarks value" },
-                { "{CODE}", "Imported Excel Code value" }
+                { "{S.NO}", "Imported Excel S.NO value" },
+                { "{WO NO}", "Imported Excel WO NO value" },
+                { "{SIZE}", "Imported Excel SIZE value" },
+                { "{CODE}", "Imported Excel CODE value" },
+                { "{VOLTAGE}", "Imported Excel VOLTAGE value" },
+                { "{DRUM NO}", "Imported Excel DRUM NO value" },
+                { "{LENGTH(M)}", "Imported Excel LENGTH(M) value" },
+                { "{YEAR}", "Imported Excel YEAR value" },
+                { "{REMARK}", "Imported Excel REMARK value" },
+                { "{BARCODE}", "Imported Excel BARCODE value" }
             };
         }
 
@@ -83,18 +82,34 @@ namespace LabelPrinterApp.Services
             result = result.Replace("{SL_NO}", slNo ?? "");
             result = result.Replace("{SERIAL_NO}", serialValue);
 
-            // Replace imported Excel fields (case-insensitive so {Yom} / {YOM} both work)
+            // Replace imported Excel fields (with aliases for convenience)
+            result = result.Replace("{S.NO}", serialValue, StringComparison.OrdinalIgnoreCase);
             result = result.Replace("{S/N}", serialValue, StringComparison.OrdinalIgnoreCase);
             result = result.Replace("{SN}", serialValue, StringComparison.OrdinalIgnoreCase);
-            result = result.Replace("{WO}", importedItem?.Wo ?? "", StringComparison.OrdinalIgnoreCase);
-            result = result.Replace("{TYPE}", importedItem?.Type ?? "", StringComparison.OrdinalIgnoreCase);
+
+            result = result.Replace("{WO NO}", importedItem?.WoNo ?? "", StringComparison.OrdinalIgnoreCase);
+            result = result.Replace("{WO_NO}", importedItem?.WoNo ?? "", StringComparison.OrdinalIgnoreCase);
+            result = result.Replace("{WO}", importedItem?.WoNo ?? "", StringComparison.OrdinalIgnoreCase);
+
             result = result.Replace("{SIZE}", importedItem?.Size ?? "", StringComparison.OrdinalIgnoreCase);
-            result = result.Replace("{VOLTAGE}", importedItem?.Voltage ?? "", StringComparison.OrdinalIgnoreCase);
-            result = result.Replace("{DRUM}", importedItem?.Drum ?? "", StringComparison.OrdinalIgnoreCase);
-            result = result.Replace("{LENGTH}", importedItem?.Length ?? "", StringComparison.OrdinalIgnoreCase);
-            result = result.Replace("{YOM}", importedItem?.Yom ?? "", StringComparison.OrdinalIgnoreCase);
-            result = result.Replace("{REMARKS}", importedItem?.Remarks ?? "", StringComparison.OrdinalIgnoreCase);
             result = result.Replace("{CODE}", importedItem?.Code ?? "", StringComparison.OrdinalIgnoreCase);
+            result = result.Replace("{VOLTAGE}", importedItem?.Voltage ?? "", StringComparison.OrdinalIgnoreCase);
+
+            result = result.Replace("{DRUM NO}", importedItem?.DrumNo ?? "", StringComparison.OrdinalIgnoreCase);
+            result = result.Replace("{DRUM_NO}", importedItem?.DrumNo ?? "", StringComparison.OrdinalIgnoreCase);
+            result = result.Replace("{DRUM}", importedItem?.DrumNo ?? "", StringComparison.OrdinalIgnoreCase);
+
+            result = result.Replace("{LENGTH(M)}", importedItem?.LengthM ?? "", StringComparison.OrdinalIgnoreCase);
+            result = result.Replace("{LENGTH_M}", importedItem?.LengthM ?? "", StringComparison.OrdinalIgnoreCase);
+            result = result.Replace("{LENGTH}", importedItem?.LengthM ?? "", StringComparison.OrdinalIgnoreCase);
+
+            result = result.Replace("{YEAR}", importedItem?.Year ?? "", StringComparison.OrdinalIgnoreCase);
+            result = result.Replace("{YOM}", importedItem?.Year ?? "", StringComparison.OrdinalIgnoreCase);
+
+            result = result.Replace("{REMARK}", importedItem?.Remark ?? "", StringComparison.OrdinalIgnoreCase);
+            result = result.Replace("{REMARKS}", importedItem?.Remark ?? "", StringComparison.OrdinalIgnoreCase);
+
+            result = result.Replace("{BARCODE}", importedItem?.Barcode ?? "", StringComparison.OrdinalIgnoreCase);
 
             return result;
         }
@@ -187,16 +202,16 @@ namespace LabelPrinterApp.Services
             helpText += $"{"{CHAR_MM}",-12} → Month Character (e.g., {GetMonthCharacter(dateTime.Month)})\n";
             helpText += $"{"{TIME}",-12} → Current Time (e.g., {dateTime:HH:mm:ss})\n\n";
             helpText += "IMPORTED EXCEL FIELDS:\n";
-            helpText += $"{"{S/N} / {SN}",-14} → S/N\n";
-            helpText += $"{"{WO}",-14} → WO\n";
-            helpText += $"{"{TYPE}",-14} → Type\n";
-            helpText += $"{"{SIZE}",-14} → Size\n";
-            helpText += $"{"{VOLTAGE}",-14} → Voltage\n";
-            helpText += $"{"{DRUM}",-14} → Drum\n";
-            helpText += $"{"{LENGTH}",-14} → Length\n";
-            helpText += $"{"{YOM}",-14} → Yom\n";
-            helpText += $"{"{REMARKS}",-14} → Remarks\n";
-            helpText += $"{"{CODE}",-14} → Code\n\n";
+            helpText += $"{"{S.NO} / {SN}",-14} → S.NO\n";
+            helpText += $"{"{WO NO} / {WO}",-14} → WO NO\n";
+            helpText += $"{"{SIZE}",-14} → SIZE\n";
+            helpText += $"{"{CODE}",-14} → CODE\n";
+            helpText += $"{"{VOLTAGE}",-14} → VOLTAGE\n";
+            helpText += $"{"{DRUM NO}",-14} → DRUM NO\n";
+            helpText += $"{"{LENGTH(M)}",-14} → LENGTH(M)\n";
+            helpText += $"{"{YEAR}",-14} → YEAR\n";
+            helpText += $"{"{REMARK}",-14} → REMARK\n";
+            helpText += $"{"{BARCODE}",-14} → BARCODE\n\n";
             helpText += "Month Characters: 01:A, 02:B, 03:C, 04:D, 05:E, 06:F, 07:G, 08:H, 09:I, 10:J, 11:K, 12:L";
             
             return helpText;

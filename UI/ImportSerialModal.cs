@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using LabelPrinterApp.Services;
 
@@ -44,10 +45,10 @@ namespace LabelPrinterApp.UI
             };
             var lblHeader = new Label
             {
-                Text = "Import Excel Data (S/N, WO, Type, Size, Voltage, Drum, Length, Yom, Remarks, Code)",
+                Text = "Import Excel Data (S.NO, WO NO, SIZE, CODE, VOLTAGE, DRUM NO, LENGTH(M), YEAR, REMARK, BARCODE)",
                 Dock = DockStyle.Fill,
                 TextAlign = ContentAlignment.MiddleLeft,
-                Font = new Font("Segoe UI", 9.25f, FontStyle.Bold),
+                Font = new Font("Segoe UI", 8.75f, FontStyle.Bold),
                 ForeColor = AppInfo.BrandColors.DarkText
             };
             var divider = new Panel
@@ -119,10 +120,10 @@ namespace LabelPrinterApp.UI
 
             lblFileSummary = new Label
             {
-                Text = "Columns: S/N, WO, Type, Size, Voltage, Drum, Length, Yom, Remarks, Code",
+                Text = "Columns: S.NO, WO NO, SIZE, CODE, VOLTAGE, DRUM NO, LENGTH(M), YEAR, REMARK, BARCODE",
                 AutoSize = true,
                 ForeColor = AppInfo.BrandColors.LightGray,
-                Font = new Font("Segoe UI", 8.5f, FontStyle.Regular),
+                Font = new Font("Segoe UI", 8.25f, FontStyle.Regular),
                 Margin = new Padding(2, 6, 2, 4)
             };
             body.SetColumnSpan(lblFileSummary, 3);
@@ -235,7 +236,7 @@ namespace LabelPrinterApp.UI
             }
         }
 
-        private void BtnBrowse_Click(object? sender, EventArgs e)
+        private async void BtnBrowse_Click(object? sender, EventArgs e)
         {
             using var ofd = new OpenFileDialog
             {
@@ -246,12 +247,16 @@ namespace LabelPrinterApp.UI
             if (ofd.ShowDialog(this) != DialogResult.OK)
                 return;
 
+            string selectedPath = ofd.FileName;
+            SetBusyState(true, $"Reading '{Path.GetFileName(selectedPath)}', please wait...");
+
             try
             {
-                _parsedItems = ImportService.ImportFromFile(ofd.FileName);
-                txtFilePath.Text = ofd.FileName;
-                ImportedFileName = Path.GetFileName(ofd.FileName);
-                lblFileSummary.Text = $"{_parsedItems.Count} valid rows ready to import from '{ImportedFileName}'.";
+                var items = await Task.Run(() => ImportService.ImportFromFile(selectedPath));
+                _parsedItems = items;
+                txtFilePath.Text = selectedPath;
+                ImportedFileName = Path.GetFileName(selectedPath);
+                lblFileSummary.Text = $"{_parsedItems.Count:N0} valid rows ready to import from '{ImportedFileName}'.";
                 lblFileSummary.ForeColor = AppInfo.BrandColors.PrimaryTeal;
             }
             catch (Exception ex)
@@ -262,9 +267,13 @@ namespace LabelPrinterApp.UI
                 lblFileSummary.Text = $"File error: {ex.Message}";
                 lblFileSummary.ForeColor = Color.DarkRed;
             }
+            finally
+            {
+                SetBusyState(false);
+            }
         }
 
-        private void BtnImportSave_Click(object? sender, EventArgs e)
+        private async void BtnImportSave_Click(object? sender, EventArgs e)
         {
             if (_parsedItems.Count == 0)
             {
@@ -273,11 +282,15 @@ namespace LabelPrinterApp.UI
                 return;
             }
 
+            bool replaceExisting = chkReplaceExisting.Checked;
+            var itemsToSave = _parsedItems;
+            SetBusyState(true, $"Saving {itemsToSave.Count:N0} rows to database, please wait...");
+
             try
             {
-                var (inserted, skipped) = Database.SaveImportedSerials(
-                    _parsedItems,
-                    chkReplaceExisting.Checked);
+                var (inserted, skipped) = await Task.Run(() => Database.SaveImportedSerials(
+                    itemsToSave,
+                    replaceExisting));
 
                 InsertedCount = inserted;
                 SkippedCount = skipped;
@@ -287,7 +300,24 @@ namespace LabelPrinterApp.UI
             }
             catch (Exception ex)
             {
+                SetBusyState(false);
                 MessageBox.Show($"Failed to save imported data: {ex.Message}", "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void SetBusyState(bool busy, string? statusMessage = null)
+        {
+            UseWaitCursor = busy;
+            btnBrowse.Enabled = !busy;
+            btnImportSave.Enabled = !busy;
+            btnDownloadTemplate.Enabled = !busy;
+            chkReplaceExisting.Enabled = !busy;
+            btnCancel.Enabled = !busy;
+
+            if (!string.IsNullOrEmpty(statusMessage))
+            {
+                lblFileSummary.Text = statusMessage;
+                lblFileSummary.ForeColor = AppInfo.BrandColors.SecondaryBlue;
             }
         }
     }

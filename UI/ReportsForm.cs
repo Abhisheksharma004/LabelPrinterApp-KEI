@@ -301,7 +301,7 @@ namespace LabelPrinterApp.UI
             filterBar.RowStyles.Add(new RowStyle(SizeType.Absolute, 26));
 
             var lblSearch = new Label { Text = "Search:", Anchor = AnchorStyles.Left, AutoSize = true, ForeColor = AppInfo.BrandColors.DarkText };
-            txtImportedSearch = new TextBox { PlaceholderText = "S/N, WO, Type, Size, Drum, Code...", Dock = DockStyle.Fill, Margin = new Padding(2, 3, 8, 3) };
+            txtImportedSearch = new TextBox { PlaceholderText = "S.NO, WO NO, SIZE, CODE, DRUM NO, BARCODE...", Dock = DockStyle.Fill, Margin = new Padding(2, 3, 8, 3) };
             txtImportedSearch.KeyDown += (s, e) => {
                 if (e.KeyCode == Keys.Enter)
                 {
@@ -403,6 +403,9 @@ namespace LabelPrinterApp.UI
             dgv.DefaultCellStyle.Padding = new Padding(4, 5, 4, 5);
             dgv.RowTemplate.MinimumHeight = 28;
             dgv.AlternatingRowsDefaultCellStyle.BackColor = AppInfo.BrandColors.BackgroundLight;
+            typeof(DataGridView)
+                .GetProperty("DoubleBuffered", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                ?.SetValue(dgv, true);
             dgv.DataError += (sender, e) => {
                 System.Diagnostics.Debug.WriteLine($"DataGridView error at row {e.RowIndex}, column {e.ColumnIndex}: {e.Exception?.Message}");
                 e.Cancel = false;
@@ -477,18 +480,18 @@ namespace LabelPrinterApp.UI
                 if (gridImported.Columns["Id"] is DataGridViewColumn idCol)
                     idCol.Visible = false;
 
-                ConfigureColumn(gridImported.Columns["SerialNo"], "S/N", 6, align: DataGridViewContentAlignment.MiddleCenter);
-                ConfigureColumn(gridImported.Columns["WO"], "WO", 10);
-                ConfigureColumn(gridImported.Columns["Type"], "Type", 9);
-                ConfigureColumn(gridImported.Columns["Size"], "Size", 8);
-                ConfigureColumn(gridImported.Columns["Voltage"], "Voltage", 8);
-                ConfigureColumn(gridImported.Columns["Drum"], "Drum", 8);
-                ConfigureColumn(gridImported.Columns["Length"], "Length", 7);
-                ConfigureColumn(gridImported.Columns["Yom"], "Yom", 6, align: DataGridViewContentAlignment.MiddleCenter);
-                ConfigureColumn(gridImported.Columns["Remarks"], "Remarks", 11);
-                ConfigureColumn(gridImported.Columns["Code"], "Code", 10);
-                ConfigureColumn(gridImported.Columns["Status"], "Status", 7, align: DataGridViewContentAlignment.MiddleCenter);
-                ConfigureColumn(gridImported.Columns["ImportedAt"], "Imported At", 10);
+                ConfigureColumn(gridImported.Columns["SerialNo"], "S.NO", 5, align: DataGridViewContentAlignment.MiddleCenter);
+                ConfigureColumn(gridImported.Columns["WoNo"], "WO NO", 7);
+                ConfigureColumn(gridImported.Columns["Size"], "SIZE", 8);
+                ConfigureColumn(gridImported.Columns["Code"], "CODE", 7);
+                ConfigureColumn(gridImported.Columns["Voltage"], "VOLTAGE", 7);
+                ConfigureColumn(gridImported.Columns["DrumNo"], "DRUM NO", 9);
+                ConfigureColumn(gridImported.Columns["LengthM"], "LENGTH(M)", 7);
+                ConfigureColumn(gridImported.Columns["Year"], "YEAR", 6, align: DataGridViewContentAlignment.MiddleCenter);
+                ConfigureColumn(gridImported.Columns["Remark"], "REMARK", 11);
+                ConfigureColumn(gridImported.Columns["Barcode"], "BARCODE", 18);
+                ConfigureColumn(gridImported.Columns["Status"], "Status", 6, align: DataGridViewContentAlignment.MiddleCenter);
+                ConfigureColumn(gridImported.Columns["ImportedAt"], "Imported At", 9);
 
                 gridImported.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedCells;
             }
@@ -610,7 +613,8 @@ namespace LabelPrinterApp.UI
         public void RefreshLogs()
         {
             RefreshGrid();
-            RefreshImportedGrid();
+            if (reportTabs.SelectedTab == tpImportedSerials)
+                RefreshImportedGrid();
         }
 
         private void LoadPrinters()
@@ -821,13 +825,13 @@ namespace LabelPrinterApp.UI
                 if (grid.Columns["CustomText"] is DataGridViewColumn customTextCol)
                 {
                     customTextCol.Visible = hasCustomText1;
-                    ConfigureColumn(customTextCol, "WO", 12, 3);
+                    ConfigureColumn(customTextCol, "WO NO", 10, 3);
                 }
 
                 if (grid.Columns["CustomText2"] is DataGridViewColumn customText2Col)
                 {
                     customText2Col.Visible = hasCustomText2;
-                    ConfigureColumn(customText2Col, "Code", 16, 4);
+                    ConfigureColumn(customText2Col, "BARCODE", 22, 4);
                 }
 
                 ConfigureColumn(grid.Columns["PrintedAt"], "Printed At", 18, 5);

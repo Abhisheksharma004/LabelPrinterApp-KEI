@@ -6,15 +6,15 @@ namespace LabelPrinterApp.Models
     {
         public int Id { get; set; }
         public string SerialNo { get; set; } = "";
-        public string Wo { get; set; } = "";
-        public string Type { get; set; } = "";
+        public string WoNo { get; set; } = "";
         public string Size { get; set; } = "";
-        public string Voltage { get; set; } = "";
-        public string Drum { get; set; } = "";
-        public string Length { get; set; } = "";
-        public string Yom { get; set; } = "";
-        public string Remarks { get; set; } = "";
         public string Code { get; set; } = "";
+        public string Voltage { get; set; } = "";
+        public string DrumNo { get; set; } = "";
+        public string LengthM { get; set; } = "";
+        public string Year { get; set; } = "";
+        public string Remark { get; set; } = "";
+        public string Barcode { get; set; } = "";
         public bool IsPrinted { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }

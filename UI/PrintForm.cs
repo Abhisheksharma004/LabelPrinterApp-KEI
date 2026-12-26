@@ -27,6 +27,8 @@ namespace LabelPrinterApp.UI
         private Button btnResetRotation;
         private Label lblRotationAngle;
         private Label lblLabelSize = new Label();
+        private Label lblPrinterDevice = null!;
+        private ToolTip _deviceInfoToolTip = new ToolTip();
         private DataGridView dgvLabelTable = null!;
         private Button btnImport = null!;
         private Label lblTableStatus = null!;
@@ -77,6 +79,7 @@ namespace LabelPrinterApp.UI
 
             var lblPrinter = new Label { Text = "Select Printer:", Anchor = AnchorStyles.Left, AutoSize = true, ForeColor = AppInfo.BrandColors.DarkText, Margin = new Padding(0, 6, 4, 6) };
             cboPrinter = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, DropDownWidth = 340, Dock = DockStyle.Fill, Margin = new Padding(0, 4, 6, 4) };
+            cboPrinter.SelectedIndexChanged += (s, e) => UpdatePrinterDeviceInfo();
             btnRefreshPrinters = new Button { Text = "Refresh", Dock = DockStyle.Fill, Height = 25, Margin = new Padding(0, 3, 0, 3) };
             StyleSecondaryButton(btnRefreshPrinters);
             btnRefreshPrinters.Click += (s,e) => { LoadPrinters(); FocusQuantity(); };
@@ -170,7 +173,7 @@ namespace LabelPrinterApp.UI
 
             var leftHeader = CreateCardHeader("Print Settings");
             
-            // Add Viros logo and license info to bottom left corner
+            // Add Viros logo and license/device info to bottom left corner
             var logoPictureBox = new HighQualityPreviewBox
             {
                 Dock = DockStyle.Fill,
@@ -180,16 +183,24 @@ namespace LabelPrinterApp.UI
                 Image = LogoService.GetLogo()
             };
 
-            var logoToolTip = new ToolTip();
-            logoToolTip.SetToolTip(logoPictureBox,
-                $"Viros Label Print Software - KEI Industry Ltd.\nLicense S/N: {AppInfo.LicenseSerialNumber}\nExpiry Date: {AppInfo.LicenseExpiryDate:dd-MM-yyyy}");
+            string deviceSerial = DeviceInfoService.GetDeviceSerialNumber();
+
+            _deviceInfoToolTip.SetToolTip(logoPictureBox,
+                $"Viros Label Print Software - KEI Industry Ltd.\nS/N: {AppInfo.LicenseSerialNumber}\nExpiry Date: {AppInfo.LicenseExpiryDate:dd-MM-yyyy}\nDevice S/N: {deviceSerial}");
 
             var licenseInfoPanel = new Panel
             {
                 Dock = DockStyle.Bottom,
-                Height = 26,
+                Height = 64,
                 BackColor = Color.FromArgb(248, 250, 252),
-                Padding = new Padding(8, 2, 8, 2)
+                Padding = new Padding(8, 4, 8, 4)
+            };
+
+            var rowLicense = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 19,
+                BackColor = Color.Transparent
             };
 
             var lblLicenseSerial = new Label
@@ -212,8 +223,35 @@ namespace LabelPrinterApp.UI
                 ForeColor = DateTime.Now.Date > AppInfo.LicenseExpiryDate ? Color.DarkRed : AppInfo.BrandColors.PrimaryTeal
             };
 
-            licenseInfoPanel.Controls.Add(lblLicenseSerial);
-            licenseInfoPanel.Controls.Add(lblLicenseExpiry);
+            rowLicense.Controls.Add(lblLicenseSerial);
+            rowLicense.Controls.Add(lblLicenseExpiry);
+
+            var lblDeviceSerial = new Label
+            {
+                Text = $"Device S/N: {deviceSerial}",
+                Dock = DockStyle.Top,
+                Height = 18,
+                AutoEllipsis = true,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Font = new Font("Segoe UI", 8f, FontStyle.Regular),
+                ForeColor = AppInfo.BrandColors.DarkText
+            };
+            _deviceInfoToolTip.SetToolTip(lblDeviceSerial, $"PC Hardware / BIOS Serial Number: {deviceSerial}");
+
+            lblPrinterDevice = new Label
+            {
+                Text = "Printer: Detecting...",
+                Dock = DockStyle.Top,
+                Height = 18,
+                AutoEllipsis = true,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Font = new Font("Segoe UI", 8f, FontStyle.Regular),
+                ForeColor = AppInfo.BrandColors.SecondaryBlue
+            };
+
+            licenseInfoPanel.Controls.Add(lblPrinterDevice);
+            licenseInfoPanel.Controls.Add(lblDeviceSerial);
+            licenseInfoPanel.Controls.Add(rowLicense);
 
             var licenseTopDivider = new Panel
             {
@@ -230,11 +268,11 @@ namespace LabelPrinterApp.UI
             };
             logoImageHost.Controls.Add(logoPictureBox);
 
-            // Position license info in one row below the logo at bottom of the left container
+            // Position license + device + printer info below the logo at bottom of the left container
             var logoPanel = new Panel
             {
                 Dock = DockStyle.Bottom,
-                Height = 110,
+                Height = 146,
                 BackColor = Color.White,
                 Padding = new Padding(12, 4, 12, 8)
             };
@@ -543,6 +581,35 @@ namespace LabelPrinterApp.UI
                 lblPrinterStatus.Text = $"Error: {ex.Message}";
                 lblPrinterStatus.ForeColor = Color.Red;
             }
+            finally
+            {
+                UpdatePrinterDeviceInfo();
+            }
+        }
+
+        private void UpdatePrinterDeviceInfo()
+        {
+            if (lblPrinterDevice == null || cboPrinter == null)
+                return;
+
+            string selected = cboPrinter.SelectedItem?.ToString() ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(selected) ||
+                selected.Contains("No printers found", StringComparison.OrdinalIgnoreCase) ||
+                selected.Contains("Error loading printers", StringComparison.OrdinalIgnoreCase))
+            {
+                lblPrinterDevice.Text = "Printer: Not connected";
+                lblPrinterDevice.ForeColor = Color.DarkRed;
+                _deviceInfoToolTip.SetToolTip(lblPrinterDevice, "No printer selected.");
+                return;
+            }
+
+            var (portName, driverName) = PrintingService.GetPrinterDeviceInfo(selected);
+            string portPart = string.IsNullOrWhiteSpace(portName) ? "Unknown Port" : portName;
+            lblPrinterDevice.Text = $"Printer: {selected} ({portPart})";
+            lblPrinterDevice.ForeColor = AppInfo.BrandColors.SecondaryBlue;
+
+            string driverLine = string.IsNullOrWhiteSpace(driverName) ? "" : $"\nDriver: {driverName}";
+            _deviceInfoToolTip.SetToolTip(lblPrinterDevice, $"Selected Printer: {selected}\nPort / Device: {portPart}{driverLine}");
         }
 
         private void LoadDesigns()

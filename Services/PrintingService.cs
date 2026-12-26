@@ -149,6 +149,59 @@ namespace LabelPrinterApp.Services
             }
         }
 
+        public static (string PortName, string DriverName) GetPrinterDeviceInfo(string printerName)
+        {
+            if (string.IsNullOrWhiteSpace(printerName))
+                return (string.Empty, string.Empty);
+
+            IntPtr hPrinter = IntPtr.Zero;
+            IntPtr pInfo = IntPtr.Zero;
+
+            try
+            {
+                if (OpenPrinterW(printerName, out hPrinter, IntPtr.Zero))
+                {
+                    GetPrinterW(hPrinter, 2, IntPtr.Zero, 0, out int needed);
+                    if (needed > 0)
+                    {
+                        pInfo = Marshal.AllocHGlobal(needed);
+                        if (GetPrinterW(hPrinter, 2, pInfo, needed, out _))
+                        {
+                            var info = Marshal.PtrToStructure<PRINTER_INFO_2>(pInfo);
+                            return (info.pPortName ?? string.Empty, info.pDriverName ?? string.Empty);
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Fall back to registry lookup below
+            }
+            finally
+            {
+                if (pInfo != IntPtr.Zero) Marshal.FreeHGlobal(pInfo);
+                if (hPrinter != IntPtr.Zero) ClosePrinter(hPrinter);
+            }
+
+            try
+            {
+                using var key = Microsoft.Win32.Registry.LocalMachine
+                    .OpenSubKey($@"SYSTEM\CurrentControlSet\Control\Print\Printers\{printerName}");
+                if (key != null)
+                {
+                    string port = key.GetValue("Port")?.ToString() ?? string.Empty;
+                    string driver = key.GetValue("Printer Driver")?.ToString() ?? string.Empty;
+                    return (port, driver);
+                }
+            }
+            catch
+            {
+                // Ignore registry errors
+            }
+
+            return (string.Empty, string.Empty);
+        }
+
         private static bool SendRawDataToPrinter(string printerName, string data)
         {
             IntPtr hPrinter = IntPtr.Zero;
@@ -223,6 +276,38 @@ namespace LabelPrinterApp.Services
             }
 
             return success;
+        }
+
+        [DllImport("winspool.drv", EntryPoint = "OpenPrinterW", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        private static extern bool OpenPrinterW([MarshalAs(UnmanagedType.LPWStr)] string szPrinter, out IntPtr hPrinter, IntPtr pd);
+
+        [DllImport("winspool.drv", EntryPoint = "GetPrinterW", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        private static extern bool GetPrinterW(IntPtr hPrinter, int level, IntPtr pPrinter, int cbBuf, out int pcbNeeded);
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct PRINTER_INFO_2
+        {
+            public string? pServerName;
+            public string? pPrinterName;
+            public string? pShareName;
+            public string? pPortName;
+            public string? pDriverName;
+            public string? pComment;
+            public string? pLocation;
+            public IntPtr pDevMode;
+            public string? pSepFile;
+            public string? pPrintProcessor;
+            public string? pDatatype;
+            public string? pParameters;
+            public IntPtr pSecurityDescriptor;
+            public uint Attributes;
+            public uint Priority;
+            public uint DefaultPriority;
+            public uint StartTime;
+            public uint UntilTime;
+            public uint Status;
+            public uint cJobs;
+            public uint AveragePPM;
         }
 
         // Win32 API declarations for raw printing

@@ -63,6 +63,10 @@ namespace LabelPrinterApp.Services
                     is_printed INTEGER DEFAULT 0,
                     created_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS app_settings (
+                    key TEXT PRIMARY KEY,
+                    value TEXT
+                );
             ";
             cmd.ExecuteNonQuery();
 
@@ -674,6 +678,122 @@ namespace LabelPrinterApp.Services
             tx.Commit();
             return (inserted, skipped);
         }
+
+        public static string? GetSetting(string key)
+        {
+            using var conn = new SqliteConnection(ConnectionString);
+            conn.Open();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT value FROM app_settings WHERE key = @k LIMIT 1;";
+            cmd.Parameters.AddWithValue("@k", key);
+            var res = cmd.ExecuteScalar();
+            return res == null || res == DBNull.Value ? null : res.ToString();
+        }
+
+        public static void SetSetting(string key, string? value)
+        {
+            using var conn = new SqliteConnection(ConnectionString);
+            conn.Open();
+            using var cmd = conn.CreateCommand();
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                cmd.CommandText = "DELETE FROM app_settings WHERE key = @k;";
+                cmd.Parameters.AddWithValue("@k", key);
+            }
+            else
+            {
+                cmd.CommandText = @"INSERT INTO app_settings (key, value) VALUES (@k, @v)
+                                    ON CONFLICT(key) DO UPDATE SET value = excluded.value;";
+                cmd.Parameters.AddWithValue("@k", key);
+                cmd.Parameters.AddWithValue("@v", value.Trim());
+            }
+            cmd.ExecuteNonQuery();
+        }
+
+        public static (int inserted, int alreadyPrintedSkipped) SyncLinkedExcelRows(IEnumerable<ImportedExcelRow> excelRows)
+        {
+            using var conn = new SqliteConnection(ConnectionString);
+            conn.Open();
+
+            var printedKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            using (var printedCmd = conn.CreateCommand())
+            {
+                printedCmd.CommandText = @"SELECT COALESCE(serial_no, ''), COALESCE(wo_no, ''), COALESCE(drum_no, ''), COALESCE(barcode, '')
+                                           FROM imported_serials
+                                           WHERE COALESCE(is_printed, 0) = 1;";
+                using var r = printedCmd.ExecuteReader();
+                while (r.Read())
+                {
+                    printedKeys.Add(BuildRowKey(r.GetString(0), r.GetString(1), r.GetString(2), r.GetString(3)));
+                }
+            }
+
+            using var tx = conn.BeginTransaction();
+
+            using (var delCmd = conn.CreateCommand())
+            {
+                delCmd.Transaction = tx;
+                delCmd.CommandText = "DELETE FROM imported_serials WHERE COALESCE(is_printed, 0) = 0;";
+                delCmd.ExecuteNonQuery();
+            }
+
+            int inserted = 0;
+            int alreadyPrintedSkipped = 0;
+            string now = DateTime.UtcNow.ToString("o");
+
+            using var insertCmd = conn.CreateCommand();
+            insertCmd.Transaction = tx;
+            insertCmd.CommandText = @"INSERT OR IGNORE INTO imported_serials
+                (serial_no, wo_no, size, code, voltage, drum_no, length_m, year, remark, barcode, is_printed, created_at)
+                VALUES (@sn, @wo, @sz, @cd, @vt, @dr, @ln, @yr, @rm, @bc, 0, @c);";
+            var pSn = insertCmd.Parameters.Add("@sn", SqliteType.Text);
+            var pWo = insertCmd.Parameters.Add("@wo", SqliteType.Text);
+            var pSz = insertCmd.Parameters.Add("@sz", SqliteType.Text);
+            var pCd = insertCmd.Parameters.Add("@cd", SqliteType.Text);
+            var pVt = insertCmd.Parameters.Add("@vt", SqliteType.Text);
+            var pDr = insertCmd.Parameters.Add("@dr", SqliteType.Text);
+            var pLn = insertCmd.Parameters.Add("@ln", SqliteType.Text);
+            var pYr = insertCmd.Parameters.Add("@yr", SqliteType.Text);
+            var pRm = insertCmd.Parameters.Add("@rm", SqliteType.Text);
+            var pBc = insertCmd.Parameters.Add("@bc", SqliteType.Text);
+            var pCreated = insertCmd.Parameters.Add("@c", SqliteType.Text);
+            insertCmd.Prepare();
+
+            foreach (var item in excelRows)
+            {
+                string sn = (item.SerialNo ?? string.Empty).Trim();
+                string wo = (item.WoNo ?? string.Empty).Trim();
+                string dr = (item.DrumNo ?? string.Empty).Trim();
+                string bc = (item.Barcode ?? string.Empty).Trim();
+
+                if (printedKeys.Contains(BuildRowKey(sn, wo, dr, bc)))
+                {
+                    alreadyPrintedSkipped++;
+                    continue;
+                }
+
+                pSn.Value = sn;
+                pWo.Value = wo;
+                pSz.Value = (item.Size ?? string.Empty).Trim();
+                pCd.Value = (item.Code ?? string.Empty).Trim();
+                pVt.Value = (item.Voltage ?? string.Empty).Trim();
+                pDr.Value = dr;
+                pLn.Value = (item.LengthM ?? string.Empty).Trim();
+                pYr.Value = (item.Year ?? string.Empty).Trim();
+                pRm.Value = (item.Remark ?? string.Empty).Trim();
+                pBc.Value = bc;
+                pCreated.Value = now;
+
+                if (insertCmd.ExecuteNonQuery() > 0)
+                    inserted++;
+            }
+
+            tx.Commit();
+            return (inserted, alreadyPrintedSkipped);
+        }
+
+        private static string BuildRowKey(string serialNo, string woNo, string drumNo, string barcode) =>
+            $"{serialNo.Trim()}\u001F{woNo.Trim()}\u001F{drumNo.Trim()}\u001F{barcode.Trim()}";
 
         public static void ClearImportedSerials()
         {

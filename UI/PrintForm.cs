@@ -31,11 +31,20 @@ namespace LabelPrinterApp.UI
         private ToolTip _deviceInfoToolTip = new ToolTip();
         private DataGridView dgvLabelTable = null!;
         private Button btnImport = null!;
+        private Button btnLinkExcel = null!;
+        private Button btnSyncExcel = null!;
+        private Button btnUnlinkExcel = null!;
         private Label lblTableStatus = null!;
         private readonly List<ImportedSerialItem> _importedSerials = new List<ImportedSerialItem>();
         private readonly bool _isAdmin;
         private bool _hasImportedSerials => _importedSerials.Count > 0;
         private bool _suppressSelectionPreview = false;
+        private FileSystemWatcher? _excelWatcher;
+        private readonly System.Windows.Forms.Timer _excelSyncDebounceTimer = new System.Windows.Forms.Timer { Interval = 700 };
+        private string? _linkedExcelPath;
+        private bool _isSyncingExcel = false;
+        private bool _pendingResync = false;
+        private const string LINKED_EXCEL_SETTING_KEY = "linked_excel_path";
         private int previewRotationAngle = 0; // Default to 0 degrees (0, 90, 180, 270)
         private bool hasAutoReset = false; // Track if auto-reset has been performed
 
@@ -419,7 +428,7 @@ namespace LabelPrinterApp.UI
             {
                 Text = "Imported Data List",
                 Dock = DockStyle.Left,
-                Width = 150,
+                Width = 140,
                 TextAlign = ContentAlignment.MiddleLeft,
                 Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
                 ForeColor = AppInfo.BrandColors.DarkText
@@ -429,7 +438,7 @@ namespace LabelPrinterApp.UI
             {
                 Text = "Import",
                 Dock = DockStyle.Right,
-                Width = 76,
+                Width = 68,
                 Visible = _isAdmin,
                 Enabled = _isAdmin
             };
@@ -437,11 +446,57 @@ namespace LabelPrinterApp.UI
             if (_isAdmin)
                 btnImport.Click += BtnImport_Click;
 
+            btnLinkExcel = new Button
+            {
+                Text = "Link Excel",
+                Dock = DockStyle.Right,
+                Width = 94,
+                Visible = _isAdmin,
+                Enabled = _isAdmin
+            };
+            StyleAccentButton(btnLinkExcel, AppInfo.BrandColors.SecondaryBlue);
+            if (_isAdmin)
+                btnLinkExcel.Click += BtnLinkExcel_Click;
+
+            btnSyncExcel = new Button
+            {
+                Text = "Sync",
+                Dock = DockStyle.Right,
+                Width = 56,
+                Enabled = false
+            };
+            StyleSecondaryButton(btnSyncExcel);
+            btnSyncExcel.Click += async (s, e) => await SyncLinkedExcelAsync(isAutoSync: false);
+
+            btnUnlinkExcel = new Button
+            {
+                Text = "Unlink",
+                Dock = DockStyle.Right,
+                Width = 60,
+                Visible = false
+            };
+            StyleSecondaryButton(btnUnlinkExcel);
+            if (_isAdmin)
+                btnUnlinkExcel.Click += BtnUnlinkExcel_Click;
+
             var tableToolTip = new ToolTip();
             tableToolTip.SetToolTip(btnImport, "Open Import Modal to import Excel / CSV rows");
+            tableToolTip.SetToolTip(btnLinkExcel, "Link an Excel/CSV file for automatic loading whenever you save it");
+            tableToolTip.SetToolTip(btnSyncExcel, "Sync data from the linked Excel file now");
+            tableToolTip.SetToolTip(btnUnlinkExcel, "Remove the linked Excel file");
+
+            var hdrSp1 = new Panel { Dock = DockStyle.Right, Width = 5, Visible = _isAdmin };
+            var hdrSp2 = new Panel { Dock = DockStyle.Right, Width = 5, Visible = _isAdmin };
+            var hdrSp3 = new Panel { Dock = DockStyle.Right, Width = 5 };
 
             tableHeader.Controls.Add(lblTableTitle);
             tableHeader.Controls.Add(btnImport);
+            tableHeader.Controls.Add(hdrSp1);
+            tableHeader.Controls.Add(btnLinkExcel);
+            tableHeader.Controls.Add(hdrSp2);
+            tableHeader.Controls.Add(btnSyncExcel);
+            tableHeader.Controls.Add(hdrSp3);
+            tableHeader.Controls.Add(btnUnlinkExcel);
             tableHeader.Controls.Add(CreateBottomDivider());
 
             var tableFooter = new Panel
@@ -507,6 +562,7 @@ namespace LabelPrinterApp.UI
             Controls.Add(right);
             Controls.Add(leftContainer);
 
+            InitializeLinkedExcel();
             LoadImportedSerials();
             LoadDesigns();
             LoadPrinters();
@@ -514,6 +570,10 @@ namespace LabelPrinterApp.UI
             // Ensure auto-reset is triggered and table starts unselected after initial load
             this.Load += (s, e) => {
                 ClearTableSelection();
+                if (!string.IsNullOrWhiteSpace(_linkedExcelPath) && File.Exists(_linkedExcelPath))
+                {
+                    _ = SyncLinkedExcelAsync(isAutoSync: true);
+                }
                 var timer = new System.Windows.Forms.Timer { Interval = 200 };
                 timer.Tick += (ts, te) => {
                     timer.Stop();
@@ -652,22 +712,28 @@ namespace LabelPrinterApp.UI
             dgvLabelTable.RowCount = _importedSerials.Count;
             dgvLabelTable.Invalidate();
 
+            string linkedSuffix = string.IsNullOrWhiteSpace(_linkedExcelPath)
+                ? ""
+                : $" | Linked: {Path.GetFileName(_linkedExcelPath)}";
+
             if (_importedSerials.Count > 0)
             {
                 dgvLabelTable.ClearSelection();
                 if (dgvLabelTable.CurrentCell != null)
                     dgvLabelTable.CurrentCell = null;
-                lblTableStatus.Text = $"{_importedSerials.Count:N0} pending rows";
+                lblTableStatus.Text = $"{_importedSerials.Count:N0} pending rows{linkedSuffix}";
                 lblTableStatus.ForeColor = AppInfo.BrandColors.PrimaryTeal;
             }
             else if (Database.HasAnyImportedSerials())
             {
-                lblTableStatus.Text = "All imported rows printed";
+                lblTableStatus.Text = $"All imported rows printed{linkedSuffix}";
                 lblTableStatus.ForeColor = AppInfo.BrandColors.PrimaryTeal;
             }
             else
             {
-                lblTableStatus.Text = "Click Import to load Excel data";
+                lblTableStatus.Text = string.IsNullOrWhiteSpace(_linkedExcelPath)
+                    ? "Click Link Excel or Import to load data"
+                    : $"Linked: {Path.GetFileName(_linkedExcelPath)} (0 rows)";
                 lblTableStatus.ForeColor = AppInfo.BrandColors.LightGray;
             }
 
@@ -1563,6 +1629,236 @@ namespace LabelPrinterApp.UI
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
             FocusQuantity();
+        }
+
+        private void InitializeLinkedExcel()
+        {
+            _excelSyncDebounceTimer.Tick += async (s, e) => {
+                _excelSyncDebounceTimer.Stop();
+                await SyncLinkedExcelAsync(isAutoSync: true);
+            };
+
+            _linkedExcelPath = Database.GetSetting(LINKED_EXCEL_SETTING_KEY);
+            UpdateLinkedExcelUiAndWatcher();
+        }
+
+        private void UpdateLinkedExcelUiAndWatcher()
+        {
+            bool hasLink = !string.IsNullOrWhiteSpace(_linkedExcelPath);
+            btnSyncExcel.Enabled = hasLink;
+            btnUnlinkExcel.Visible = hasLink && _isAdmin;
+            btnLinkExcel.Text = hasLink ? "Change Link" : "Link Excel";
+
+            if (hasLink)
+                _deviceInfoToolTip.SetToolTip(btnLinkExcel, $"Linked file: {_linkedExcelPath}");
+            else
+                _deviceInfoToolTip.SetToolTip(btnLinkExcel, "Link an Excel/CSV file for automatic loading whenever you save it");
+
+            StartExcelWatcher();
+        }
+
+        private void StartExcelWatcher()
+        {
+            if (_excelWatcher != null)
+            {
+                _excelWatcher.EnableRaisingEvents = false;
+                _excelWatcher.Dispose();
+                _excelWatcher = null;
+            }
+
+            if (string.IsNullOrWhiteSpace(_linkedExcelPath))
+                return;
+
+            string? dir = Path.GetDirectoryName(_linkedExcelPath);
+            if (string.IsNullOrWhiteSpace(dir) || !Directory.Exists(dir))
+                return;
+
+            try
+            {
+                _excelWatcher = new FileSystemWatcher(dir)
+                {
+                    NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.FileName | NotifyFilters.CreationTime,
+                    IncludeSubdirectories = false
+                };
+
+                _excelWatcher.Changed += OnWatchedFileEvent;
+                _excelWatcher.Created += OnWatchedFileEvent;
+                _excelWatcher.Renamed += OnWatchedFileRenamed;
+                _excelWatcher.EnableRaisingEvents = true;
+            }
+            catch
+            {
+                // Ignore watcher setup errors if path is temporarily unavailable
+            }
+        }
+
+        private void OnWatchedFileEvent(object sender, FileSystemEventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(_linkedExcelPath) &&
+                string.Equals(e.FullPath, _linkedExcelPath, StringComparison.OrdinalIgnoreCase))
+            {
+                ScheduleExcelSync();
+            }
+        }
+
+        private void OnWatchedFileRenamed(object sender, RenamedEventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(_linkedExcelPath) &&
+                string.Equals(e.FullPath, _linkedExcelPath, StringComparison.OrdinalIgnoreCase))
+            {
+                ScheduleExcelSync();
+            }
+        }
+
+        private void ScheduleExcelSync()
+        {
+            if (IsDisposed || !IsHandleCreated)
+                return;
+
+            try
+            {
+                BeginInvoke(new Action(() => {
+                    _excelSyncDebounceTimer.Stop();
+                    _excelSyncDebounceTimer.Start();
+                }));
+            }
+            catch
+            {
+                // Ignore if control is disposing
+            }
+        }
+
+        private async void BtnLinkExcel_Click(object? sender, EventArgs e)
+        {
+            using var ofd = new OpenFileDialog
+            {
+                Title = "Select Excel or CSV File to Link",
+                Filter = "Excel & CSV Files (*.xlsx;*.csv)|*.xlsx;*.csv|Excel Files (*.xlsx)|*.xlsx|CSV Files (*.csv)|*.csv|All Files (*.*)|*.*"
+            };
+
+            if (!string.IsNullOrWhiteSpace(_linkedExcelPath))
+            {
+                string? existingDir = Path.GetDirectoryName(_linkedExcelPath);
+                if (!string.IsNullOrWhiteSpace(existingDir) && Directory.Exists(existingDir))
+                    ofd.InitialDirectory = existingDir;
+            }
+
+            if (ofd.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            _linkedExcelPath = ofd.FileName;
+            Database.SetSetting(LINKED_EXCEL_SETTING_KEY, _linkedExcelPath);
+            UpdateLinkedExcelUiAndWatcher();
+
+            await SyncLinkedExcelAsync(isAutoSync: false, showPopupOnSuccess: true);
+            FocusQuantity();
+        }
+
+        private void BtnUnlinkExcel_Click(object? sender, EventArgs e)
+        {
+            _excelSyncDebounceTimer.Stop();
+            _linkedExcelPath = null;
+            Database.SetSetting(LINKED_EXCEL_SETTING_KEY, null);
+            UpdateLinkedExcelUiAndWatcher();
+            LoadImportedSerials();
+            FocusQuantity();
+        }
+
+        private async Task SyncLinkedExcelAsync(bool isAutoSync, bool showPopupOnSuccess = false)
+        {
+            if (string.IsNullOrWhiteSpace(_linkedExcelPath))
+                return;
+
+            if (_isSyncingExcel)
+            {
+                _pendingResync = true;
+                return;
+            }
+
+            string path = _linkedExcelPath;
+            string fileName = Path.GetFileName(path);
+
+            if (!File.Exists(path))
+            {
+                lblTableStatus.Text = $"Linked file not found: {fileName}";
+                lblTableStatus.ForeColor = Color.DarkRed;
+                if (!isAutoSync)
+                {
+                    MessageBox.Show($"Linked file not found:\n{path}", "File Missing", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                return;
+            }
+
+            _isSyncingExcel = true;
+            btnSyncExcel.Enabled = false;
+            lblTableStatus.Text = $"Syncing '{fileName}'...";
+            lblTableStatus.ForeColor = AppInfo.BrandColors.SecondaryBlue;
+
+            try
+            {
+                var result = await Task.Run(() => {
+                    var rows = ImportService.ImportFromFile(path, allowEmpty: true);
+                    return Database.SyncLinkedExcelRows(rows);
+                });
+
+                LoadImportedSerials();
+                await UpdatePreviewAsync();
+                AutoResetRotation();
+
+                string skippedInfo = result.alreadyPrintedSkipped > 0
+                    ? $", {result.alreadyPrintedSkipped:N0} already printed skipped"
+                    : "";
+                lblTableStatus.Text = $"Synced '{fileName}': {_importedSerials.Count:N0} pending{skippedInfo}";
+                lblTableStatus.ForeColor = AppInfo.BrandColors.PrimaryTeal;
+
+                if (showPopupOnSuccess)
+                {
+                    MessageBox.Show(
+                        $"Excel file linked and synced!\n\nFile: {fileName}\nPending Rows Loaded: {result.inserted:N0}" +
+                        (result.alreadyPrintedSkipped > 0 ? $"\nAlready Printed (Skipped): {result.alreadyPrintedSkipped:N0}" : "") +
+                        "\n\nAb jab bhi aap is Excel file me data fill karke Save (Ctrl+S) karenge, software me automatic load ho jayega.",
+                        "Excel Linked",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                lblTableStatus.Text = $"Sync error ({fileName}): {ex.Message}";
+                lblTableStatus.ForeColor = Color.DarkRed;
+                if (!isAutoSync)
+                {
+                    MessageBox.Show($"Failed to sync '{fileName}': {ex.Message}", "Sync Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            finally
+            {
+                _isSyncingExcel = false;
+                btnSyncExcel.Enabled = !string.IsNullOrWhiteSpace(_linkedExcelPath);
+
+                if (_pendingResync)
+                {
+                    _pendingResync = false;
+                    await SyncLinkedExcelAsync(isAutoSync: true);
+                }
+            }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _excelSyncDebounceTimer.Stop();
+                _excelSyncDebounceTimer.Dispose();
+                if (_excelWatcher != null)
+                {
+                    _excelWatcher.EnableRaisingEvents = false;
+                    _excelWatcher.Dispose();
+                    _excelWatcher = null;
+                }
+                _deviceInfoToolTip?.Dispose();
+            }
+            base.Dispose(disposing);
         }
 
         private ImportedSerialItem? GetSelectedImportedSerial()

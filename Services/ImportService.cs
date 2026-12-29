@@ -76,9 +76,8 @@ namespace LabelPrinterApp.Services
 
         /// <summary>
         /// Imports rows with S.NO, WO NO, SIZE, CODE, VOLTAGE, DRUM NO, LENGTH(M), YEAR, REMARK, BARCODE from an Excel (.xlsx) or CSV (.csv) file.
-        /// Safe to call even while the file is open in Excel (uses FileShare.ReadWrite snapshot with retry).
         /// </summary>
-        public static List<ImportedExcelRow> ImportFromFile(string filePath, bool allowEmpty = false)
+        public static List<ImportedExcelRow> ImportFromFile(string filePath)
         {
             if (string.IsNullOrWhiteSpace(filePath) || !File.Exists(filePath))
                 throw new FileNotFoundException("Selected file does not exist.", filePath);
@@ -92,47 +91,16 @@ namespace LabelPrinterApp.Services
             };
 
             var items = ParseRows(rawRows);
-            if (!allowEmpty && items.Count == 0)
+            if (items.Count == 0)
                 throw new InvalidDataException("No valid data rows were found in the selected file.");
 
             return items;
         }
 
-        private static MemoryStream ReadFileSnapshotWithRetry(string filePath)
-        {
-            const int maxAttempts = 5;
-            for (int attempt = 1; attempt <= maxAttempts; attempt++)
-            {
-                try
-                {
-                    using var fs = new FileStream(
-                        filePath,
-                        FileMode.Open,
-                        FileAccess.Read,
-                        FileShare.ReadWrite | FileShare.Delete);
-                    var ms = new MemoryStream();
-                    fs.CopyTo(ms);
-                    ms.Position = 0;
-                    return ms;
-                }
-                catch (IOException) when (attempt < maxAttempts)
-                {
-                    System.Threading.Thread.Sleep(150);
-                }
-            }
-
-            using var finalStream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-            var fallback = new MemoryStream();
-            finalStream.CopyTo(fallback);
-            fallback.Position = 0;
-            return fallback;
-        }
-
         private static List<string[]> ReadExcelRows(string filePath)
         {
             var rows = new List<string[]>();
-            using var ms = ReadFileSnapshotWithRetry(filePath);
-            using var package = new ExcelPackage(ms);
+            using var package = new ExcelPackage(new FileInfo(filePath));
             var worksheet = package.Workbook.Worksheets.FirstOrDefault()
                 ?? throw new InvalidDataException("The Excel workbook does not contain any worksheets.");
 
@@ -191,9 +159,7 @@ namespace LabelPrinterApp.Services
         private static List<string[]> ReadCsvRows(string filePath)
         {
             var rows = new List<string[]>();
-            using var ms = ReadFileSnapshotWithRetry(filePath);
-            using var reader = new StreamReader(ms);
-            using var parser = new TextFieldParser(reader);
+            using var parser = new TextFieldParser(filePath);
             parser.TextFieldType = FieldType.Delimited;
             parser.SetDelimiters(",");
             parser.HasFieldsEnclosedInQuotes = true;

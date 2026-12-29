@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LabelPrinterApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+25487b7ff8f51cc0bd02ff36fbe14a52e3f063a3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b6c7ebd5c797ca4c4dcadbddf38e90e0fff076bc")]
 [assembly: System.Reflection.AssemblyProductAttribute("LabelPrinterApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LabelPrinterApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

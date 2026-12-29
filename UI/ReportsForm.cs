@@ -640,12 +640,18 @@ namespace LabelPrinterApp.UI
                     cboPrinter.Items.Add(printer);
                 }
 
-                if (cboPrinter.Items.Count > 0)
-                {
-                    cboPrinter.SelectedIndex = 0;
-                    lblPrinterStatus.Text = $"{printers.Count} printer(s) available";
-                    lblPrinterStatus.ForeColor = Color.DarkGreen;
-                }
+                string preferred = PrintingService.SelectPreferredPrinter(printers);
+                int idx = cboPrinter.Items.IndexOf(preferred);
+                cboPrinter.SelectedIndex = idx >= 0 ? idx : 0;
+
+                string activePrinter = cboPrinter.SelectedItem?.ToString() ?? printers[0];
+                string status = PrintingService.GetPrinterStatus(activePrinter);
+                lblPrinterStatus.Text = $"{printers.Count} printer(s) — {status}";
+                lblPrinterStatus.ForeColor = (status.Contains("Error", StringComparison.OrdinalIgnoreCase) || status.Contains("Offline", StringComparison.OrdinalIgnoreCase))
+                    ? Color.Red
+                    : status.Contains("Warning", StringComparison.OrdinalIgnoreCase)
+                        ? Color.FromArgb(180, 83, 9)
+                        : Color.DarkGreen;
             }
             catch (Exception ex)
             {
@@ -689,6 +695,7 @@ namespace LabelPrinterApp.UI
             try
             {
                 var prnTemplate = Database.GetPrnByDesignId(designId);
+                var designSize = Database.GetDesignSize(designId);
                 var prn = ShortcutCodeService.ReplaceShortcutCodes(
                     prnTemplate,
                     serial,
@@ -699,7 +706,7 @@ namespace LabelPrinterApp.UI
                     null,
                     importedItem);
 
-                bool success = PrintingService.PrintRaw(selectedPrinter, prn);
+                bool success = PrintingService.PrintLabel(selectedPrinter, prn, designSize.w, designSize.h, designSize.d, PrintOutputMode.PreviewGraphics);
                 if (success)
                 {
                     Database.LogPrintedSerial(designId, serial, isReprint: true, customText, customText2, importedSerialId);

@@ -16,6 +16,7 @@ namespace LabelPrinterApp.UI
         
         private ComboBox cboDesign;
         private ComboBox cboPrinter;
+        private ComboBox cboPrintMode;
         private TextBox txtQuantity;
         private Button btnPreview;
         private Button btnPrint;
@@ -27,13 +28,24 @@ namespace LabelPrinterApp.UI
         private Button btnResetRotation;
         private Label lblRotationAngle;
         private Label lblLabelSize = new Label();
+        private Label lblPrinterDevice = null!;
+        private ToolTip _deviceInfoToolTip = new ToolTip();
         private DataGridView dgvLabelTable = null!;
         private Button btnImport = null!;
+        private Button btnLinkExcel = null!;
+        private Button btnSyncExcel = null!;
+        private Button btnUnlinkExcel = null!;
         private Label lblTableStatus = null!;
         private readonly List<ImportedSerialItem> _importedSerials = new List<ImportedSerialItem>();
         private readonly bool _isAdmin;
         private bool _hasImportedSerials => _importedSerials.Count > 0;
         private bool _suppressSelectionPreview = false;
+        private FileSystemWatcher? _excelWatcher;
+        private readonly System.Windows.Forms.Timer _excelSyncDebounceTimer = new System.Windows.Forms.Timer { Interval = 700 };
+        private string? _linkedExcelPath;
+        private bool _isSyncingExcel = false;
+        private bool _pendingResync = false;
+        private const string LINKED_EXCEL_SETTING_KEY = "linked_excel_path";
         private int previewRotationAngle = 0; // Default to 0 degrees (0, 90, 180, 270)
         private bool hasAutoReset = false; // Track if auto-reset has been performed
 
@@ -53,13 +65,13 @@ namespace LabelPrinterApp.UI
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Padding = new Padding(12, 10, 12, 10),
                 ColumnCount = 3,
-                RowCount = 6,
+                RowCount = 7,
                 BackColor = Color.White
             };
             leftTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 96));  // label col
             leftTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));  // main input col
             leftTable.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 76));  // refresh button col
-            for (int i = 0; i < 6; i++) leftTable.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            for (int i = 0; i < 7; i++) leftTable.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
             var toolTip = new ToolTip();
 
@@ -77,6 +89,7 @@ namespace LabelPrinterApp.UI
 
             var lblPrinter = new Label { Text = "Select Printer:", Anchor = AnchorStyles.Left, AutoSize = true, ForeColor = AppInfo.BrandColors.DarkText, Margin = new Padding(0, 6, 4, 6) };
             cboPrinter = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, DropDownWidth = 340, Dock = DockStyle.Fill, Margin = new Padding(0, 4, 6, 4) };
+            cboPrinter.SelectedIndexChanged += (s, e) => UpdatePrinterDeviceInfo();
             btnRefreshPrinters = new Button { Text = "Refresh", Dock = DockStyle.Fill, Height = 25, Margin = new Padding(0, 3, 0, 3) };
             StyleSecondaryButton(btnRefreshPrinters);
             btnRefreshPrinters.Click += (s,e) => { LoadPrinters(); FocusQuantity(); };
@@ -96,6 +109,21 @@ namespace LabelPrinterApp.UI
             };
             leftTable.SetColumnSpan(lblPrinterStatus, 2);
             leftTable.Controls.Add(lblPrinterStatus, 1, 2);
+
+            var lblPrintMode = new Label { Text = "Print Mode:", Anchor = AnchorStyles.Left, AutoSize = true, ForeColor = AppInfo.BrandColors.DarkText, Margin = new Padding(0, 6, 4, 6) };
+            cboPrintMode = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill, Margin = new Padding(0, 4, 0, 4) };
+            cboPrintMode.Items.AddRange(new object[]
+            {
+                "Label Preview Graphics (All Printers)",
+                "RAW Direct (ZPL / TSPL)"
+            });
+            cboPrintMode.SelectedIndex = 0;
+            cboPrintMode.SelectedIndexChanged += (s, e) => UpdatePrinterDeviceInfo();
+            toolTip.SetToolTip(cboPrintMode,
+                "Label Preview Graphics: Renders the label preview image and sends it as graphics to ANY printer (TSC, Zebra, Epson, HP, PDF).\nRAW Direct: Sends raw PRN code directly.");
+            leftTable.Controls.Add(lblPrintMode, 0, 3);
+            leftTable.SetColumnSpan(cboPrintMode, 2);
+            leftTable.Controls.Add(cboPrintMode, 1, 3);
 
             var lblQuantity = new Label { Text = "Quantity:", Anchor = AnchorStyles.Left, AutoSize = true, ForeColor = AppInfo.BrandColors.DarkText, Margin = new Padding(0, 7, 4, 6) };
             txtQuantity = new TextBox
@@ -118,9 +146,9 @@ namespace LabelPrinterApp.UI
                 }
             };
             toolTip.SetToolTip(txtQuantity, "Enter number of labels to print (e.g., 10) and press Enter or click Print.");
-            leftTable.Controls.Add(lblQuantity, 0, 3);
+            leftTable.Controls.Add(lblQuantity, 0, 4);
             leftTable.SetColumnSpan(txtQuantity, 2);
-            leftTable.Controls.Add(txtQuantity, 1, 3);
+            leftTable.Controls.Add(txtQuantity, 1, 4);
 
             var buttonRow = new TableLayoutPanel
             {
@@ -148,7 +176,7 @@ namespace LabelPrinterApp.UI
             buttonRow.Controls.Add(btnPrint, 1, 0);
 
             leftTable.SetColumnSpan(buttonRow, 3);
-            leftTable.Controls.Add(buttonRow, 0, 4);
+            leftTable.Controls.Add(buttonRow, 0, 5);
 
             lblLabelSize.Text = "Label Size: —";
             lblLabelSize.ForeColor = AppInfo.BrandColors.LightGray;
@@ -157,7 +185,7 @@ namespace LabelPrinterApp.UI
             lblLabelSize.Anchor = AnchorStyles.Left;
             lblLabelSize.Margin = new Padding(0, 6, 0, 0);
             leftTable.SetColumnSpan(lblLabelSize, 3);
-            leftTable.Controls.Add(lblLabelSize, 0, 5);
+            leftTable.Controls.Add(lblLabelSize, 0, 6);
 
             // Create a card container for the left side that contains header, form table, and logo
             var leftContainer = new Panel
@@ -170,7 +198,7 @@ namespace LabelPrinterApp.UI
 
             var leftHeader = CreateCardHeader("Print Settings");
             
-            // Add Viros logo and license info to bottom left corner
+            // Add Viros logo and license/device info to bottom left corner
             var logoPictureBox = new HighQualityPreviewBox
             {
                 Dock = DockStyle.Fill,
@@ -180,16 +208,24 @@ namespace LabelPrinterApp.UI
                 Image = LogoService.GetLogo()
             };
 
-            var logoToolTip = new ToolTip();
-            logoToolTip.SetToolTip(logoPictureBox,
-                $"Viros Label Print Software - KEI Industry Ltd.\nLicense S/N: {AppInfo.LicenseSerialNumber}\nExpiry Date: {AppInfo.LicenseExpiryDate:dd-MM-yyyy}");
+            string deviceSerial = DeviceInfoService.GetDeviceSerialNumber();
+
+            _deviceInfoToolTip.SetToolTip(logoPictureBox,
+                $"Viros Label Print Software - KEI Industry Ltd.\nS/N: {AppInfo.LicenseSerialNumber}\nExpiry Date: {AppInfo.LicenseExpiryDate:dd-MM-yyyy}\nDevice S/N: {deviceSerial}");
 
             var licenseInfoPanel = new Panel
             {
                 Dock = DockStyle.Bottom,
-                Height = 26,
+                Height = 64,
                 BackColor = Color.FromArgb(248, 250, 252),
-                Padding = new Padding(8, 2, 8, 2)
+                Padding = new Padding(8, 4, 8, 4)
+            };
+
+            var rowLicense = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 19,
+                BackColor = Color.Transparent
             };
 
             var lblLicenseSerial = new Label
@@ -212,8 +248,35 @@ namespace LabelPrinterApp.UI
                 ForeColor = DateTime.Now.Date > AppInfo.LicenseExpiryDate ? Color.DarkRed : AppInfo.BrandColors.PrimaryTeal
             };
 
-            licenseInfoPanel.Controls.Add(lblLicenseSerial);
-            licenseInfoPanel.Controls.Add(lblLicenseExpiry);
+            rowLicense.Controls.Add(lblLicenseSerial);
+            rowLicense.Controls.Add(lblLicenseExpiry);
+
+            var lblDeviceSerial = new Label
+            {
+                Text = $"Device S/N: {deviceSerial}",
+                Dock = DockStyle.Top,
+                Height = 18,
+                AutoEllipsis = true,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Font = new Font("Segoe UI", 8f, FontStyle.Regular),
+                ForeColor = AppInfo.BrandColors.DarkText
+            };
+            _deviceInfoToolTip.SetToolTip(lblDeviceSerial, $"PC Hardware / BIOS Serial Number: {deviceSerial}");
+
+            lblPrinterDevice = new Label
+            {
+                Text = "Printer: Detecting...",
+                Dock = DockStyle.Top,
+                Height = 18,
+                AutoEllipsis = true,
+                TextAlign = ContentAlignment.MiddleLeft,
+                Font = new Font("Segoe UI", 8f, FontStyle.Regular),
+                ForeColor = AppInfo.BrandColors.SecondaryBlue
+            };
+
+            licenseInfoPanel.Controls.Add(lblPrinterDevice);
+            licenseInfoPanel.Controls.Add(lblDeviceSerial);
+            licenseInfoPanel.Controls.Add(rowLicense);
 
             var licenseTopDivider = new Panel
             {
@@ -230,11 +293,11 @@ namespace LabelPrinterApp.UI
             };
             logoImageHost.Controls.Add(logoPictureBox);
 
-            // Position license info in one row below the logo at bottom of the left container
+            // Position license + device + printer info below the logo at bottom of the left container
             var logoPanel = new Panel
             {
                 Dock = DockStyle.Bottom,
-                Height = 110,
+                Height = 146,
                 BackColor = Color.White,
                 Padding = new Padding(12, 4, 12, 8)
             };
@@ -381,7 +444,7 @@ namespace LabelPrinterApp.UI
             {
                 Text = "Imported Data List",
                 Dock = DockStyle.Left,
-                Width = 150,
+                Width = 140,
                 TextAlign = ContentAlignment.MiddleLeft,
                 Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
                 ForeColor = AppInfo.BrandColors.DarkText
@@ -391,7 +454,7 @@ namespace LabelPrinterApp.UI
             {
                 Text = "Import",
                 Dock = DockStyle.Right,
-                Width = 76,
+                Width = 68,
                 Visible = _isAdmin,
                 Enabled = _isAdmin
             };
@@ -399,11 +462,57 @@ namespace LabelPrinterApp.UI
             if (_isAdmin)
                 btnImport.Click += BtnImport_Click;
 
+            btnLinkExcel = new Button
+            {
+                Text = "Link Excel",
+                Dock = DockStyle.Right,
+                Width = 94,
+                Visible = _isAdmin,
+                Enabled = _isAdmin
+            };
+            StyleAccentButton(btnLinkExcel, AppInfo.BrandColors.SecondaryBlue);
+            if (_isAdmin)
+                btnLinkExcel.Click += BtnLinkExcel_Click;
+
+            btnSyncExcel = new Button
+            {
+                Text = "Sync",
+                Dock = DockStyle.Right,
+                Width = 56,
+                Enabled = false
+            };
+            StyleSecondaryButton(btnSyncExcel);
+            btnSyncExcel.Click += async (s, e) => await SyncLinkedExcelAsync(isAutoSync: false);
+
+            btnUnlinkExcel = new Button
+            {
+                Text = "Unlink",
+                Dock = DockStyle.Right,
+                Width = 60,
+                Visible = false
+            };
+            StyleSecondaryButton(btnUnlinkExcel);
+            if (_isAdmin)
+                btnUnlinkExcel.Click += BtnUnlinkExcel_Click;
+
             var tableToolTip = new ToolTip();
             tableToolTip.SetToolTip(btnImport, "Open Import Modal to import Excel / CSV rows");
+            tableToolTip.SetToolTip(btnLinkExcel, "Link an Excel/CSV file for automatic loading whenever you save it");
+            tableToolTip.SetToolTip(btnSyncExcel, "Sync data from the linked Excel file now");
+            tableToolTip.SetToolTip(btnUnlinkExcel, "Remove the linked Excel file");
+
+            var hdrSp1 = new Panel { Dock = DockStyle.Right, Width = 5, Visible = _isAdmin };
+            var hdrSp2 = new Panel { Dock = DockStyle.Right, Width = 5, Visible = _isAdmin };
+            var hdrSp3 = new Panel { Dock = DockStyle.Right, Width = 5 };
 
             tableHeader.Controls.Add(lblTableTitle);
             tableHeader.Controls.Add(btnImport);
+            tableHeader.Controls.Add(hdrSp1);
+            tableHeader.Controls.Add(btnLinkExcel);
+            tableHeader.Controls.Add(hdrSp2);
+            tableHeader.Controls.Add(btnSyncExcel);
+            tableHeader.Controls.Add(hdrSp3);
+            tableHeader.Controls.Add(btnUnlinkExcel);
             tableHeader.Controls.Add(CreateBottomDivider());
 
             var tableFooter = new Panel
@@ -469,6 +578,7 @@ namespace LabelPrinterApp.UI
             Controls.Add(right);
             Controls.Add(leftContainer);
 
+            InitializeLinkedExcel();
             LoadImportedSerials();
             LoadDesigns();
             LoadPrinters();
@@ -476,6 +586,10 @@ namespace LabelPrinterApp.UI
             // Ensure auto-reset is triggered and table starts unselected after initial load
             this.Load += (s, e) => {
                 ClearTableSelection();
+                if (!string.IsNullOrWhiteSpace(_linkedExcelPath) && File.Exists(_linkedExcelPath))
+                {
+                    _ = SyncLinkedExcelAsync(isAutoSync: true);
+                }
                 var timer = new System.Windows.Forms.Timer { Interval = 200 };
                 timer.Tick += (ts, te) => {
                     timer.Stop();
@@ -489,6 +603,7 @@ namespace LabelPrinterApp.UI
 
         private void LoadPrinters()
         {
+            string? previousSelection = cboPrinter.SelectedItem?.ToString();
             cboPrinter.Items.Clear();
             lblPrinterStatus.Text = "Loading printers...";
             lblPrinterStatus.ForeColor = Color.Blue;
@@ -510,30 +625,13 @@ namespace LabelPrinterApp.UI
                     cboPrinter.Items.Add(printer);
                 }
 
-                // Select default printer if available
-                string defaultPrinter = PrintingService.GetDefaultPrinter();
-                if (!string.IsNullOrEmpty(defaultPrinter))
-                {
-                    int index = cboPrinter.Items.IndexOf(defaultPrinter);
-                    if (index >= 0)
-                    {
-                        cboPrinter.SelectedIndex = index;
-                        string status = PrintingService.GetPrinterStatus(defaultPrinter);
-                        lblPrinterStatus.Text = $"Default: {defaultPrinter} - {status}";
-                        lblPrinterStatus.ForeColor = status.Contains("Error") ? Color.Red : Color.Green;
-                        return;
-                    }
-                }
+                string preferred = !string.IsNullOrWhiteSpace(previousSelection) &&
+                                   printers.Any(p => string.Equals(p, previousSelection, StringComparison.OrdinalIgnoreCase))
+                    ? printers.First(p => string.Equals(p, previousSelection, StringComparison.OrdinalIgnoreCase))
+                    : PrintingService.SelectPreferredPrinter(printers);
 
-                // Select first printer if no default found
-                if (cboPrinter.Items.Count > 0)
-                {
-                    cboPrinter.SelectedIndex = 0;
-                    string firstPrinter = printers[0];
-                    string status = PrintingService.GetPrinterStatus(firstPrinter);
-                    lblPrinterStatus.Text = $"{printers.Count} printer(s) found - {status}";
-                    lblPrinterStatus.ForeColor = status.Contains("Error") ? Color.Red : Color.Green;
-                }
+                int idx = cboPrinter.Items.IndexOf(preferred);
+                cboPrinter.SelectedIndex = idx >= 0 ? idx : 0;
             }
             catch (Exception ex)
             {
@@ -543,6 +641,56 @@ namespace LabelPrinterApp.UI
                 lblPrinterStatus.Text = $"Error: {ex.Message}";
                 lblPrinterStatus.ForeColor = Color.Red;
             }
+            finally
+            {
+                UpdatePrinterDeviceInfo();
+            }
+        }
+
+        private PrintOutputMode GetSelectedPrintMode()
+        {
+            if (cboPrintMode != null && cboPrintMode.SelectedIndex == 1)
+                return PrintOutputMode.RawDirect;
+            return PrintOutputMode.PreviewGraphics;
+        }
+
+        private void UpdatePrinterDeviceInfo()
+        {
+            if (lblPrinterDevice == null || cboPrinter == null)
+                return;
+
+            string selected = cboPrinter.SelectedItem?.ToString() ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(selected) ||
+                selected.Contains("No printers found", StringComparison.OrdinalIgnoreCase) ||
+                selected.Contains("Error loading printers", StringComparison.OrdinalIgnoreCase))
+            {
+                lblPrinterDevice.Text = "Printer: Not connected";
+                lblPrinterDevice.ForeColor = Color.DarkRed;
+                _deviceInfoToolTip.SetToolTip(lblPrinterDevice, "No printer selected.");
+                return;
+            }
+
+            string status = PrintingService.GetPrinterStatus(selected);
+            string modeTag = GetSelectedPrintMode() == PrintOutputMode.PreviewGraphics
+                ? "Graphics Mode"
+                : "RAW Mode";
+            lblPrinterStatus.Text = $"{status} • {modeTag}";
+
+            if (status.Contains("Error", StringComparison.OrdinalIgnoreCase) ||
+                status.Contains("Offline", StringComparison.OrdinalIgnoreCase))
+                lblPrinterStatus.ForeColor = Color.Red;
+            else if (status.Contains("Warning", StringComparison.OrdinalIgnoreCase))
+                lblPrinterStatus.ForeColor = Color.FromArgb(180, 83, 9);
+            else
+                lblPrinterStatus.ForeColor = Color.DarkGreen;
+
+            var (portName, driverName) = PrintingService.GetPrinterDeviceInfo(selected);
+            string portPart = string.IsNullOrWhiteSpace(portName) ? "Unknown Port" : portName;
+            lblPrinterDevice.Text = $"Printer: {selected} ({portPart})";
+            lblPrinterDevice.ForeColor = AppInfo.BrandColors.SecondaryBlue;
+
+            string driverLine = string.IsNullOrWhiteSpace(driverName) ? "" : $"\nDriver: {driverName}";
+            _deviceInfoToolTip.SetToolTip(lblPrinterDevice, $"Selected Printer: {selected}\nPort / Device: {portPart}{driverLine}\nMode: {modeTag}\nStatus: {status}");
         }
 
         private void LoadDesigns()
@@ -585,22 +733,28 @@ namespace LabelPrinterApp.UI
             dgvLabelTable.RowCount = _importedSerials.Count;
             dgvLabelTable.Invalidate();
 
+            string linkedSuffix = string.IsNullOrWhiteSpace(_linkedExcelPath)
+                ? ""
+                : $" | Linked: {Path.GetFileName(_linkedExcelPath)}";
+
             if (_importedSerials.Count > 0)
             {
                 dgvLabelTable.ClearSelection();
                 if (dgvLabelTable.CurrentCell != null)
                     dgvLabelTable.CurrentCell = null;
-                lblTableStatus.Text = $"{_importedSerials.Count:N0} pending rows";
+                lblTableStatus.Text = $"{_importedSerials.Count:N0} pending rows{linkedSuffix}";
                 lblTableStatus.ForeColor = AppInfo.BrandColors.PrimaryTeal;
             }
             else if (Database.HasAnyImportedSerials())
             {
-                lblTableStatus.Text = "All imported rows printed";
+                lblTableStatus.Text = $"All imported rows printed{linkedSuffix}";
                 lblTableStatus.ForeColor = AppInfo.BrandColors.PrimaryTeal;
             }
             else
             {
-                lblTableStatus.Text = "Click Import to load Excel data";
+                lblTableStatus.Text = string.IsNullOrWhiteSpace(_linkedExcelPath)
+                    ? "Click Link Excel or Import to load data"
+                    : $"Linked: {Path.GetFileName(_linkedExcelPath)} (0 rows)";
                 lblTableStatus.ForeColor = AppInfo.BrandColors.LightGray;
             }
 
@@ -908,6 +1062,8 @@ namespace LabelPrinterApp.UI
             }
 
             var prnTemplate = Database.GetPrnByDesignId(SelectedDesignId);
+            var designSize = Database.GetDesignSize(SelectedDesignId);
+            var printMode = GetSelectedPrintMode();
             var customDate = DateTime.Now;
             string? lastPrintedPrn = null;
             
@@ -967,7 +1123,13 @@ namespace LabelPrinterApp.UI
                             slNo,
                             row);
 
-                        var ok = PrintingService.PrintRaw(selectedPrinter, prn);
+                        var ok = PrintingService.PrintLabel(
+                            selectedPrinter,
+                            prn,
+                            designSize.w,
+                            designSize.h,
+                            designSize.d,
+                            printMode);
                         if (!ok)
                         {
                             MessageBox.Show($"Failed to print S.NO '{row.SerialNo}'. Printed {printedCount} of {rowsToPrint.Count} label(s). Stopping print job.");
@@ -1007,7 +1169,13 @@ namespace LabelPrinterApp.UI
                     {
                         long serial = start + i;
                         var prn = ShortcutCodeService.ReplaceShortcutCodes(prnTemplate, serial, customDate);
-                        var ok = PrintingService.PrintRaw(selectedPrinter, prn);
+                        var ok = PrintingService.PrintLabel(
+                            selectedPrinter,
+                            prn,
+                            designSize.w,
+                            designSize.h,
+                            designSize.d,
+                            printMode);
                         if (!ok)
                         {
                             MessageBox.Show($"Failed to print label {serial}. Printed {printedCount} of {quantity}. Stopping print job.");
@@ -1076,24 +1244,7 @@ namespace LabelPrinterApp.UI
 
         private static (double widthInches, double heightInches) GetEffectiveZplDimensions(string prn, double defaultW, double defaultH, int dpmm)
         {
-            double dotsPerInch = dpmm > 0 ? dpmm * 25.4 : 203.2;
-            double w = defaultW;
-            double h = defaultH;
-
-            foreach (var rawLine in prn.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
-            {
-                var line = rawLine.Trim();
-                if (line.StartsWith("^PW", StringComparison.OrdinalIgnoreCase) && int.TryParse(line.Substring(3), out int pwDots) && pwDots > 0)
-                {
-                    w = Math.Max(w, Math.Ceiling((pwDots / dotsPerInch) * 10.0) / 10.0);
-                }
-                else if (line.StartsWith("^LL", StringComparison.OrdinalIgnoreCase) && int.TryParse(line.Substring(3), out int llDots) && llDots > 0)
-                {
-                    h = Math.Max(h, Math.Ceiling((llDots / dotsPerInch) * 10.0) / 10.0);
-                }
-            }
-
-            return (w, h);
+            return PreviewService.GetEffectiveZplDimensions(prn, defaultW, defaultH, dpmm);
         }
 
         private void ShowFullSizePreview()
@@ -1496,6 +1647,236 @@ namespace LabelPrinterApp.UI
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
             FocusQuantity();
+        }
+
+        private void InitializeLinkedExcel()
+        {
+            _excelSyncDebounceTimer.Tick += async (s, e) => {
+                _excelSyncDebounceTimer.Stop();
+                await SyncLinkedExcelAsync(isAutoSync: true);
+            };
+
+            _linkedExcelPath = Database.GetSetting(LINKED_EXCEL_SETTING_KEY);
+            UpdateLinkedExcelUiAndWatcher();
+        }
+
+        private void UpdateLinkedExcelUiAndWatcher()
+        {
+            bool hasLink = !string.IsNullOrWhiteSpace(_linkedExcelPath);
+            btnSyncExcel.Enabled = hasLink;
+            btnUnlinkExcel.Visible = hasLink && _isAdmin;
+            btnLinkExcel.Text = hasLink ? "Change Link" : "Link Excel";
+
+            if (hasLink)
+                _deviceInfoToolTip.SetToolTip(btnLinkExcel, $"Linked file: {_linkedExcelPath}");
+            else
+                _deviceInfoToolTip.SetToolTip(btnLinkExcel, "Link an Excel/CSV file for automatic loading whenever you save it");
+
+            StartExcelWatcher();
+        }
+
+        private void StartExcelWatcher()
+        {
+            if (_excelWatcher != null)
+            {
+                _excelWatcher.EnableRaisingEvents = false;
+                _excelWatcher.Dispose();
+                _excelWatcher = null;
+            }
+
+            if (string.IsNullOrWhiteSpace(_linkedExcelPath))
+                return;
+
+            string? dir = Path.GetDirectoryName(_linkedExcelPath);
+            if (string.IsNullOrWhiteSpace(dir) || !Directory.Exists(dir))
+                return;
+
+            try
+            {
+                _excelWatcher = new FileSystemWatcher(dir)
+                {
+                    NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.FileName | NotifyFilters.CreationTime,
+                    IncludeSubdirectories = false
+                };
+
+                _excelWatcher.Changed += OnWatchedFileEvent;
+                _excelWatcher.Created += OnWatchedFileEvent;
+                _excelWatcher.Renamed += OnWatchedFileRenamed;
+                _excelWatcher.EnableRaisingEvents = true;
+            }
+            catch
+            {
+                // Ignore watcher setup errors if path is temporarily unavailable
+            }
+        }
+
+        private void OnWatchedFileEvent(object sender, FileSystemEventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(_linkedExcelPath) &&
+                string.Equals(e.FullPath, _linkedExcelPath, StringComparison.OrdinalIgnoreCase))
+            {
+                ScheduleExcelSync();
+            }
+        }
+
+        private void OnWatchedFileRenamed(object sender, RenamedEventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(_linkedExcelPath) &&
+                string.Equals(e.FullPath, _linkedExcelPath, StringComparison.OrdinalIgnoreCase))
+            {
+                ScheduleExcelSync();
+            }
+        }
+
+        private void ScheduleExcelSync()
+        {
+            if (IsDisposed || !IsHandleCreated)
+                return;
+
+            try
+            {
+                BeginInvoke(new Action(() => {
+                    _excelSyncDebounceTimer.Stop();
+                    _excelSyncDebounceTimer.Start();
+                }));
+            }
+            catch
+            {
+                // Ignore if control is disposing
+            }
+        }
+
+        private async void BtnLinkExcel_Click(object? sender, EventArgs e)
+        {
+            using var ofd = new OpenFileDialog
+            {
+                Title = "Select Excel or CSV File to Link",
+                Filter = "Excel & CSV Files (*.xlsx;*.csv)|*.xlsx;*.csv|Excel Files (*.xlsx)|*.xlsx|CSV Files (*.csv)|*.csv|All Files (*.*)|*.*"
+            };
+
+            if (!string.IsNullOrWhiteSpace(_linkedExcelPath))
+            {
+                string? existingDir = Path.GetDirectoryName(_linkedExcelPath);
+                if (!string.IsNullOrWhiteSpace(existingDir) && Directory.Exists(existingDir))
+                    ofd.InitialDirectory = existingDir;
+            }
+
+            if (ofd.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            _linkedExcelPath = ofd.FileName;
+            Database.SetSetting(LINKED_EXCEL_SETTING_KEY, _linkedExcelPath);
+            UpdateLinkedExcelUiAndWatcher();
+
+            await SyncLinkedExcelAsync(isAutoSync: false, showPopupOnSuccess: true);
+            FocusQuantity();
+        }
+
+        private void BtnUnlinkExcel_Click(object? sender, EventArgs e)
+        {
+            _excelSyncDebounceTimer.Stop();
+            _linkedExcelPath = null;
+            Database.SetSetting(LINKED_EXCEL_SETTING_KEY, null);
+            UpdateLinkedExcelUiAndWatcher();
+            LoadImportedSerials();
+            FocusQuantity();
+        }
+
+        private async Task SyncLinkedExcelAsync(bool isAutoSync, bool showPopupOnSuccess = false)
+        {
+            if (string.IsNullOrWhiteSpace(_linkedExcelPath))
+                return;
+
+            if (_isSyncingExcel)
+            {
+                _pendingResync = true;
+                return;
+            }
+
+            string path = _linkedExcelPath;
+            string fileName = Path.GetFileName(path);
+
+            if (!File.Exists(path))
+            {
+                lblTableStatus.Text = $"Linked file not found: {fileName}";
+                lblTableStatus.ForeColor = Color.DarkRed;
+                if (!isAutoSync)
+                {
+                    MessageBox.Show($"Linked file not found:\n{path}", "File Missing", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                return;
+            }
+
+            _isSyncingExcel = true;
+            btnSyncExcel.Enabled = false;
+            lblTableStatus.Text = $"Syncing '{fileName}'...";
+            lblTableStatus.ForeColor = AppInfo.BrandColors.SecondaryBlue;
+
+            try
+            {
+                var result = await Task.Run(() => {
+                    var rows = ImportService.ImportFromFile(path, allowEmpty: true);
+                    return Database.SyncLinkedExcelRows(rows);
+                });
+
+                LoadImportedSerials();
+                await UpdatePreviewAsync();
+                AutoResetRotation();
+
+                string skippedInfo = result.alreadyPrintedSkipped > 0
+                    ? $", {result.alreadyPrintedSkipped:N0} already printed skipped"
+                    : "";
+                lblTableStatus.Text = $"Synced '{fileName}': {_importedSerials.Count:N0} pending{skippedInfo}";
+                lblTableStatus.ForeColor = AppInfo.BrandColors.PrimaryTeal;
+
+                if (showPopupOnSuccess)
+                {
+                    MessageBox.Show(
+                        $"Excel file linked and synced!\n\nFile: {fileName}\nPending Rows Loaded: {result.inserted:N0}" +
+                        (result.alreadyPrintedSkipped > 0 ? $"\nAlready Printed (Skipped): {result.alreadyPrintedSkipped:N0}" : "") +
+                        "\n\nAb jab bhi aap is Excel file me data fill karke Save (Ctrl+S) karenge, software me automatic load ho jayega.",
+                        "Excel Linked",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                lblTableStatus.Text = $"Sync error ({fileName}): {ex.Message}";
+                lblTableStatus.ForeColor = Color.DarkRed;
+                if (!isAutoSync)
+                {
+                    MessageBox.Show($"Failed to sync '{fileName}': {ex.Message}", "Sync Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            finally
+            {
+                _isSyncingExcel = false;
+                btnSyncExcel.Enabled = !string.IsNullOrWhiteSpace(_linkedExcelPath);
+
+                if (_pendingResync)
+                {
+                    _pendingResync = false;
+                    await SyncLinkedExcelAsync(isAutoSync: true);
+                }
+            }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                _excelSyncDebounceTimer.Stop();
+                _excelSyncDebounceTimer.Dispose();
+                if (_excelWatcher != null)
+                {
+                    _excelWatcher.EnableRaisingEvents = false;
+                    _excelWatcher.Dispose();
+                    _excelWatcher = null;
+                }
+                _deviceInfoToolTip?.Dispose();
+            }
+            base.Dispose(disposing);
         }
 
         private ImportedSerialItem? GetSelectedImportedSerial()
